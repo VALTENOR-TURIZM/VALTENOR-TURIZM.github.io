@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json
 dist=Path('dist')
-pages={str(p.parent).replace('dist','',1) or '/':p for p in dist.rglob('index.html')}
+pages={p.parent.as_posix().replace('dist','',1) or '/':p for p in dist.rglob('index.html')}
 class Scan(HTMLParser):
  def __init__(self):
   super().__init__();self.urls=[];self.ids=set()
@@ -15,7 +15,7 @@ class Scan(HTMLParser):
    if a.get(k): self.urls.append(a[k])
 parsed={}
 for name,p in pages.items():
- s=Scan();s.feed(p.read_text());parsed[name]=s
+ s=Scan();s.feed(p.read_text(encoding='utf-8'));parsed[name]=s
 for name,s in parsed.items():
  for ref in s.urls:
   u=urlsplit(ref)
@@ -30,16 +30,25 @@ for name,s in parsed.items():
   assert k in parsed,(name,ref,k)
   if u.fragment: assert u.fragment in parsed[k].ids,(name,ref)
 assert len(pages)==35,len(pages)
-assert len(json.loads((dist/'assets/dem-data.json').read_text()))==11
-print(f'{len(pages)} pages; all internal href, anchors and static assets resolve')
+import re,html as H
+maps=0
+for name,p in pages.items():
+ m=re.search(r'class=route-map data-points="([^"]+)"',p.read_text(encoding='utf-8'))
+ if not m: continue
+ pts=json.loads(H.unescape(m.group(1)))
+ assert len(pts)>=2 and all(-90<=a<=90 and -180<=b<=180 for a,b in (x['p'] for x in pts)),name
+ maps+=1
+assert maps==11,maps
+assert (dist/'assets/vendor/leaflet.js').is_file()
+print(f'{len(pages)} pages; all internal href, anchors and static assets resolve; 11 route maps have valid coordinates')
 for sector in ['business','development','construction','logistics','medical']:
  sector_page=dist/sector
  pages_of_services=list(sector_page.glob('*/index.html'))
  assert len(pages_of_services)==3
- overview=(sector_page/'index.html').read_text()
+ overview=(sector_page/'index.html').read_text(encoding='utf-8')
  for service in pages_of_services:
   assert f'href="/{sector}/{service.parent.name}/"' in overview
-  html=service.read_text()
+  html=service.read_text(encoding='utf-8')
   assert f'?sector={sector}&amp;service={service.parent.name}#brief' in html
   assert 'Что подготовить' in html and 'Формат результата' in html
 print('15 service pages present with scope, input checklist, outcome and preselected inquiry')
