@@ -2,6 +2,7 @@ import {services,customerReviews,demoReviews} from './services.mjs';
 import {tours,n2,price,duration} from './dist/assets/data.mjs';
 import {sectors} from './sectors.mjs';
 import {route,geo} from './dist/assets/atlas-details.mjs';
+import {places} from './places.mjs';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const A='/assets/';
@@ -19,6 +20,44 @@ const shortNames=['Доломиты','Каппадокия','Юг Исланди
 const amount=x=>x.price?'от '+price(x.price)+'*':'По запросу';
 const attr=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const mapPoints=x=>JSON.stringify(x.stops.map((n,i)=>({n,p:geo[x.id][i]})));
+function placeGallery(x){
+ const slides=places[x.id].map(([stop,detail,alt],i)=>({
+  stop,name:x.stops[stop],detail,alt,src:V(`places/${x.id}-${i+1}.webp`)
+ }));
+ const icon=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+ const arrow=icon('M4 12h16m-7-7 7 7-7 7');
+ return `<section id=places class=feature-scene aria-labelledby=places-title>
+ <div class=map-box>
+  <div class=place-view>
+   ${slides.map(({src,alt},i)=>`<img class=place-photo src="${src}" alt="${attr(alt)}" width=1536 height=1024 loading=lazy draggable=false aria-hidden="${!!i}">`).join('')}
+   <div class=place-caption aria-live=polite aria-atomic=true>
+    <span class=place-count><span>01</span><span>${n2(slides.length)}</span></span>
+    <span class=place-name>${slides[0].name}</span>
+   </div>
+   <div class=place-controls>
+    <button type=button class=round aria-label="Предыдущий слайд" data-step="-1">${arrow}</button>
+    <button type=button class=round aria-label="Следующий слайд" data-step="1">${arrow}</button>
+   </div>
+  </div>
+  <div class=route-map data-points="${attr(mapPoints(x))}" role=region aria-label="Карта ключевых мест: ${attr(x.place)}" hidden><p class=map-fallback>Загрузка карты…</p></div>
+  <button type=button class=place-toggle aria-expanded=false>
+   <span>${icon('m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16')}Карта</span>
+   <span hidden>${icon('M3 4h18v16H3zm0 12 5-5 4 4 3-3 6 6M15 8h.1')}К слайдам</span>
+  </button>
+ </div>
+ <div class=map-side>
+  <h3 class=eyebrow id=places-title>Ключевые места</h3>
+  <ol class=stop-list>${slides.map(({src,stop,name,detail},i)=>`
+   <li><button class=place-choice type=button data-stop="${stop}" aria-pressed="${!i}">
+    <img src="${src}" width=84 height=62 alt="" loading=lazy>
+    <span>${name}<small>${detail}</small></span>
+   </button></li>`).join('')}
+  </ol>
+  <p class=map-note hidden>Пунктир показывает порядок остановок. Выберите метку, чтобы увидеть место.</p>
+  <a class=secondary href="${gmaps(x)}" target=_blank rel="noopener noreferrer">Маршрут в Google Картах ↗</a>
+ </div>
+</section>`;
+}
 const gmaps=x=>{const q=geo[x.id].map(p=>p.join(','));let u='https://www.google.com/maps/dir/?api=1&origin='+q[0]+'&destination='+q[q.length-1];if(q.length>2)u+='&waypoints='+q.slice(1,-1).join('%7C');return u.replace(/&/g,'&amp;')};
 const cards=tours.map((x,i)=>`<button type=button class="filmcard" data-index=${i} aria-pressed=${!i} aria-label="${x.country}: ${x.place}"><img src="${A+x.id}-card.webp" alt="" width=480 height=540 loading=${i<4?'eager':'lazy'}><span class=film-info><small>${x.country}</small><strong>${shortNames[i]}</strong><small>${duration(x.days)}</small></span></button>`).join('');
 const travelCards=tours.map((x)=>`<article class=world-card data-world="${x.id}" style="--accent:${x.color}"><a class="world-link scene-card" href="/${x.id}/"><div class=scene-media><img src="${A+x.id}.webp" alt="" width=1920 height=1080 loading=lazy></div><div class=world-copy><span class=eyebrow>${x.country} / ${x.tag}</span><h3>${x.place}</h3><p>${x.intro}</p><div class=world-meta><span>${duration(x.days)} · ${amount(x)}</span><span class=details-label>Маршрут и условия</span></div></div></a></article>`).join('');
@@ -30,7 +69,7 @@ for (const [i,x] of tours.entries()){
 const r=route(x.id);
 mkdirSync('dist/'+x.id,{recursive:true});
 writeFileSync('dist/'+x.id+'/index.html',shell(x.place+' | VALTENOR',x.intro,`<main><section class="destination" style="--accent:${x.color}"><img class=dest-image src="${A+x.id}.webp" alt="" width=1920 height=1080 fetchpriority=high><div class=shade></div><header>${nav}</header><div class=dest-hero><a class=back href="/travel/#atlas">‹ Все направления</a><div class=eyebrow>${x.country} / ${x.coords}</div><h1>${x.place}</h1><p>${x.intro}</p><a class=pill href="#request">Подготовить запрос <span>↗</span></a></div></section>
-<section class="section expedition"><div class=section-top><div><div class=eyebrow>О МАРШРУТЕ</div><h2>Профиль<br>путешествия.</h2></div><p>${x.note}</p></div><dl class=trip-facts><div><dt>Продолжительность</dt><dd>${duration(x.days)}</dd></div><div><dt>Сезон</dt><dd>${x.season}</dd></div><div><dt>Группа</dt><dd>${x.group} человек</dd></div><div><dt>Ориентир на человека</dt><dd>${amount(x)}</dd></div></dl><div class=detail-grid><article><h3>Старт и финиш</h3><p>${r.start}</p></article><article><h3>Уровень нагрузки</h3><p>${r.level}</p></article><article><h3>Что взять</h3><p>${r.bring}</p></article></div><div class=feature-scene><div class=map-box><div class=route-map data-points="${attr(mapPoints(x))}" role=region aria-label="Карта ключевых мест: ${attr(x.place)}"><p class=map-fallback>Загрузка карты…</p></div></div><div class=map-side><div class=eyebrow>КЛЮЧЕВЫЕ МЕСТА</div><ol class=stop-list>${x.stops.map(s=>`<li>${s}</li>`).join('')}</ol><p class=map-note>Номера совпадают с отметками на карте. Пунктир показывает порядок мест, а не дорогу.</p><a class=secondary href="${gmaps(x)}" target=_blank rel="noopener noreferrer">Открыть маршрут в Google Картах ↗</a></div></div></section>
+<section class="section expedition"><div class=section-top><div><div class=eyebrow>О МАРШРУТЕ</div><h2>Профиль<br>путешествия.</h2></div><p>${x.note}</p></div><dl class=trip-facts><div><dt>Продолжительность</dt><dd>${duration(x.days)}</dd></div><div><dt>Сезон</dt><dd>${x.season}</dd></div><div><dt>Группа</dt><dd>${x.group} человек</dd></div><div><dt>Ориентир на человека</dt><dd>${amount(x)}</dd></div></dl><div class=detail-grid><article><h3>Старт и финиш</h3><p>${r.start}</p></article><article><h3>Уровень нагрузки</h3><p>${r.level}</p></article><article><h3>Что взять</h3><p>${r.bring}</p></article></div>${placeGallery(x)}</section>
 <section class="section program"><div class=eyebrow>ОРИЕНТИРОВОЧНАЯ ПРОГРАММА</div><h2>Маршрут по дням</h2><ol class=daylist>${r.days.map((m,j)=>`<li><span>День ${n2(j+1)}</span><p>${m}</p></li>`).join('')}</ol></section>
 <section class="section faq"><div><div class=eyebrow>ПЕРЕД ДОРОГОЙ</div><h2>Вопросы.</h2></div><div><details><summary>Это подтверждённая программа?</summary><p>Нет. Это пример маршрута. Даты, места и состав услуг подтверждает организатор.</p></details><details><summary>Что входит в стоимость?</summary><p>Ни проживание, ни трансферы, ни гид, ни билеты не считаются включёнными до письменного подтверждения. Международные перелёты, визы, страховка и личные расходы согласуются отдельно. Если показан ориентир, это не окончательная цена.</p></details><details><summary>Можно изменить длительность и темп?</summary><p>Да, укажите в запросе желаемый темп, ограничения и сколько дней у вас есть.</p></details><details><summary>Как забронировать и что с отменой?</summary><p>Подготовьте запрос ниже. Дождитесь письменного подтверждения дат, услуг, стоимости и правил оплаты, переноса и отмены. Сайт не принимает оплату и не подтверждает бронь.</p></details></div></section>${form(x)}</main>${footer}`,x.id))
 }
