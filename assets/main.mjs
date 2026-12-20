@@ -56,7 +56,7 @@ if(hero){
  function tick(now){if(last&&playing&&!document.hidden&&seen&&!hover&&!dialog.open&&!inflight){elapsed+=Math.min(60,now-last);if(elapsed>=10500){elapsed=0;slide(1)}progress.style.transform='scaleX('+elapsed/10500+')'}last=now;requestAnimationFrame(tick)}
  requestAnimationFrame(tick);setTimeout(()=>preload(1),750);
  let opener;function openExplore(){const t=tours[index];opener=document.activeElement;$('#dialog-img').src='/assets/'+t.id+'.webp';$('#dialog-tag').textContent=t.country+' / '+t.tag;$('#dialog-title').textContent=t.place;$('#dialog-desc').textContent=t.intro;
- const meta=[['Маршрут',duration(t.days)],['Лучший сезон',t.season],['Размер группы',t.group+' человек'],['Стоимость',t.price?'от '+price(t.price)+' (ориентир)':'По запросу'],['Рейтинг','Оценок пока нет']];
+ const meta=[['Маршрут',duration(t.days)],['Лучший сезон',t.season],['Размер группы',t.group+' человек'],['Стоимость',t.price?'от '+price(t.price)+' (ориентир)':'По запросу']];
  $('#dialog-meta').replaceChildren(...meta.map(([label,v])=>{const div=document.createElement('div');const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=v;div.append(dt,dd);return div}));
  $('#dialog-link').href='/'+t.id+'/';$('#dialog-request').href='/'+t.id+'/#request';dialog.showModal();}
  $('#explore').onclick=openExplore;$('.close',dialog).onclick=()=>dialog.close();
@@ -81,10 +81,9 @@ const form=$('#inquiry');if(form){
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent='Запрос скопирован.'}catch{output.select();status.textContent='Текст выделен. Скопируйте его вручную.'}};
  $('#download').onclick=()=>{const link=document.createElement('a'); const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));link.href=url;link.download='valtenor-request.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
 }
-const lazy=[]; // v2 loads geographic relief on explicit user action
 if(!reduced.matches&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('reveal-pending');io.unobserve(e.target)}},{threshold:.12});
- for(const el of $$('section .section-top,.steps,.trip-facts,.gallery')){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal','reveal-pending');io.observe(el)}}
+ for(const el of $$('section .section-top,.steps,.trip-facts')){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal','reveal-pending');io.observe(el)}}
  const dest=$('.destination');
  if(dest)window.addEventListener('scroll',()=>dest.style.setProperty('--scroll',Math.min(33,window.scrollY*.065)+'px'),{passive:true});
  for(const el of $$('.pill')){

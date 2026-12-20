@@ -9,23 +9,51 @@ for(const stage of document.querySelectorAll('.scene-card,.portal-hero')){
  });
  stage.addEventListener('pointerleave',()=>{stage.style.removeProperty('--drift-x');stage.style.removeProperty('--drift-y')});
 }
-const relief=document.querySelector('[data-relief]');
-if(relief){
- const box=relief.closest('.relief-box');
- const btn=box.querySelector('[data-enable]');
- const tools=box.querySelector('.relief-tools');
- box.querySelector('[data-restore]').addEventListener('click',()=>{
-  delete relief.dataset.loaded;btn.hidden=false;tools.hidden=true;btn.focus();
+const mapHost=document.querySelector('.route-map');
+if(mapHost){
+ const loadLeaflet=()=>window.L?Promise.resolve(window.L):new Promise((resolve,reject)=>{
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/vendor/leaflet.css';document.head.append(css);
+  const js=document.createElement('script');js.src='/assets/vendor/leaflet.js';js.onload=()=>resolve(window.L);js.onerror=reject;document.head.append(js);
  });
- btn.addEventListener('click',async()=>{
-  btn.disabled=true;btn.textContent='Загрузка высот…';
+ const draw=async()=>{
   try{
-   if(!relief.querySelector('canvas')){const {setup}=await import('./relief.mjs');await setup(relief,relief.dataset.relief);}
-   relief.dataset.loaded='true';btn.hidden=true;tools.hidden=false;relief.querySelector('canvas').focus()
-  }catch{btn.textContent='Повторить загрузку 3D';return}
-  finally{btn.disabled=false;}
-  btn.textContent='Открыть 3D-рельеф';
- });
+   const L=await loadLeaflet(), stops=JSON.parse(mapHost.dataset.points), points=stops.map(s=>s.p);
+   const accent=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#dfe9bb';
+   const touch=matchMedia('(pointer:coarse)').matches;
+   mapHost.replaceChildren();
+   const map=L.map(mapHost,{scrollWheelZoom:false,dragging:!touch,tap:false});
+   map.attributionControl.setPrefix(false);
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+   L.polyline(points,{color:'#101713',weight:6,opacity:.35,interactive:false}).addTo(map);
+   L.polyline(points,{color:accent,weight:3,dashArray:'2 9',lineCap:'round',interactive:false}).addTo(map);
+   const markers=stops.map(s=>L.marker(s.p,{title:s.n,alt:s.n,riseOnHover:true}).addTo(map));
+   // Places a few km apart can overlap at a wide zoom: nudge later pins sideways so every number stays readable,
+   // and put each Russian label on the side that is free of other pins.
+   const layout=()=>{
+    const placed=[];
+    markers.forEach(m=>{
+     const at=map.latLngToContainerPoint(m.getLatLng());let dx=0;
+     while(placed.some(p=>Math.hypot(p.x-(at.x+dx),p.y-at.y)<30))dx+=32;
+     placed.push({x:at.x+dx,y:at.y,dx});
+    });
+    const width=mapHost.clientWidth;
+    markers.forEach((m,i)=>{
+     const me=placed[i];
+     const busyRight=placed.some((p,j)=>j!==i&&p.x>me.x&&p.x-me.x<170&&Math.abs(p.y-me.y)<26)||me.x>width-150;
+     const side=busyRight?'left':'right';
+     m.unbindTooltip();
+     m.setIcon(L.divIcon({className:'stop-pin',html:'<span>'+(i+1)+'</span>',iconSize:[30,30],iconAnchor:[15-me.dx,15],tooltipAnchor:[me.dx+(side==='right'?17:-17),0]}));
+     m.bindTooltip(stops[i].n,{permanent:true,direction:side,className:'stop-label',interactive:false});
+    });
+   };
+   map.on('zoomend',layout);
+   map.fitBounds(L.latLngBounds(points),{padding:[56,56],maxZoom:14,animate:false});
+   layout();
+  }catch{
+   const p=document.createElement('p');p.className='map-fallback';p.textContent='Не удалось загрузить карту. Откройте маршрут в Google Картах.';mapHost.replaceChildren(p);
+  }
+ };
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();draw()}},{rootMargin:'400px 0px'});io.observe(mapHost)}else draw();
 }
 const brief=document.querySelector('#sector-brief');
 if(brief){
