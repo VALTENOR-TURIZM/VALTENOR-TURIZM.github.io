@@ -194,3 +194,23 @@ if(review){
  });
  document.querySelector('#review-copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);status.textContent=T.reviewCopied}catch{field.select();status.textContent=T.reviewSelected}};
 }
+
+// About: the six areas as tabs (arrow keys, Home and End move between them). Without JavaScript all panels show.
+const xp=document.querySelector('.xp');
+if(xp){
+ const tabs=[...xp.querySelectorAll('[role=tab]')],panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+ const select=(i,focus)=>{
+  tabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[k].hidden=!on});
+  if(focus){tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})}
+ };
+ select(0);
+ tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{xp.classList.add('is-live');select(i)});
+  t.addEventListener('keydown',e=>{
+   const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+   const to=k?(i+k+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+   if(to<0)return;
+   e.preventDefault();xp.classList.add('is-live');select(to,true);
+  });
+ });
+}
