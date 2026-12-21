@@ -1,5 +1,5 @@
 // Text and the localized tour list are embedded in each page (#i18n, #tours-data) by render.mjs.
-const T=JSON.parse(document.getElementById('i18n')?.textContent||'{}'), lang=document.documentElement.lang||'ru';
+const T=JSON.parse(document.getElementById('i18n')?.textContent||'{}'), lang=document.documentElement.lang||'en';
 const tours=JSON.parse(document.getElementById('tours-data')?.textContent||'[]');
 const n2=n=>String(n).padStart(2,'0');
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];

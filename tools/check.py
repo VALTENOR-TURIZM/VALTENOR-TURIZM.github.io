@@ -2,23 +2,39 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json,re,html as H
-LANGS=['ru','en','tr']
-lang_of=lambda path:next((l for l in LANGS[1:] if path==f'/{l}' or path.startswith(f'/{l}/')),'ru')
+# Published languages: the first is served at the site root, the others under /<lang>/ (see i18n.mjs).
+LANGS=['en','tr'];DEFAULT=LANGS[0]
+SITE='https://valtenor-turizm.github.io'
+lang_of=lambda path:next((l for l in LANGS[1:] if path==f'/{l}' or path.startswith(f'/{l}/')),DEFAULT)
+prefix=lambda l:'' if l==DEFAULT else '/'+l
 dist=Path('dist')
-pages={p.parent.as_posix().replace('dist','',1) or '/':p for p in dist.rglob('index.html')}
+everything={p.parent.as_posix().replace('dist','',1) or '/':p for p in dist.rglob('index.html')}
+# Forwarding pages for old /en/ links are checked separately from the real pages.
+stubs={k:p for k,p in everything.items() if 'http-equiv=refresh' in p.read_text(encoding='utf-8')}
+pages={k:p for k,p in everything.items() if k not in stubs}
 class Scan(HTMLParser):
  def __init__(self):
   super().__init__();self.urls=[];self.ids=set();self.photos=[];self.choices=[];self.switch=[];self.lang=None
+  self.canonical=[];self.alternates=[];self.ld=[];self.title='';self.desc=None;self._in=None
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
   if t=='html':self.lang=a.get('lang')
   if t=='a' and a.get('hreflang'):self.switch.append((a['hreflang'],a['href']))
+  if t=='link' and a.get('rel')=='canonical':self.canonical.append(a['href'])
+  if t=='link' and a.get('rel')=='alternate':self.alternates.append((a['hreflang'],a['href']))
+  if t=='meta' and a.get('name')=='description':self.desc=a.get('content')
+  if t=='script' and a.get('type')=='application/ld+json':self._in='ld';self.ld.append('')
+  if t=='title':self._in='title'
   if a.get('class')=='place-photo':self.photos.append(a)
   if a.get('class')=='place-choice':self.choices.append(a)
   if a.get('id'):
    assert a['id'] not in self.ids,a['id'];self.ids.add(a['id'])
   for k in ('href','src'):
    if a.get(k): self.urls.append((a[k],bool(a.get('hreflang'))))
+ def handle_endtag(self,t):self._in=None
+ def handle_data(self,d):
+  if self._in=='ld':self.ld[-1]+=d
+  elif self._in=='title':self.title+=d
 parsed={}
 for name,p in pages.items():
  s=Scan();s.feed(p.read_text(encoding='utf-8'));parsed[name]=s
@@ -40,14 +56,34 @@ for name,s in parsed.items():
 assert len(pages)==35*len(LANGS),len(pages)
 for name,s in parsed.items():
  L=lang_of(name);assert s.lang==L,(name,s.lang)
- base=name[len(L)+1:] if L!='ru' else name
- want=[(l,(('' if l=='ru' else '/'+l)+(base if base!='/' else '')).rstrip('/')+'/') for l in LANGS]
- assert [(l,h) for l,h in s.switch]==want,(name,s.switch,want)
- if L!='ru':
-  text=pages[name].read_text(encoding='utf-8').replace('title="Русский"','')
-  assert not re.search('[А-Яа-яЁё]',text),('Russian text left on',name,re.search('.{40}[А-Яа-яЁё].{40}',text))
+ base=name[len(prefix(L)):] or '/'
+ base=base if base.endswith('/') else base+'/'
+ want=[(l,prefix(l)+base) for l in LANGS]
+ assert s.switch==want,(name,s.switch,want)
+ text=pages[name].read_text(encoding='utf-8')
+ assert not re.search('[А-Яа-яЁё]',text),('Russian text on',name,re.search('.{40}[А-Яа-яЁё].{40}',text))
+ # search engine tags
+ assert s.canonical==[SITE+prefix(L)+base],(name,s.canonical)
+ want_alt=[(l,SITE+h) for l,h in want]+[('x-default',SITE+base)]
+ assert s.alternates==want_alt,(name,s.alternates,want_alt)
+ assert s.title.strip() and s.desc and len(s.desc)>=50,(name,s.title,s.desc)
+ assert len(s.ld)==1,name
+ graph=json.loads(s.ld[0])['@graph']
+ assert graph[0]['@type']=='TravelAgency' and graph[0]['address']['addressLocality']=='Eyüpsultan',name
+titles=[s.title for s in parsed.values()]
+assert len(set(titles))==len(titles),'duplicate <title>'
+for name,p in stubs.items():
+ assert name.startswith('/en'),name
+ target=name[3:] or '/'
+ target=target if target.endswith('/') else target+'/'
+ assert f'url={target}"' in p.read_text(encoding='utf-8') and (target.rstrip('/') or '/') in pages,(name,target)
+assert len(stubs) in (0,35),len(stubs)
+sitemap=re.findall(r'<loc>([^<]+)</loc>',(dist/'sitemap.xml').read_text(encoding='utf-8'))
+assert sorted(sitemap)==sorted(SITE+n+('/' if n!='/' else '') for n in pages),'sitemap does not match the pages'
+assert f'Sitemap: {SITE}/sitemap.xml' in (dist/'robots.txt').read_text(encoding='utf-8')
 maps=0
 photos={}
+trips=0
 for name,p in pages.items():
  m=re.search(r'class=route-map data-points="([^"]+)"',p.read_text(encoding='utf-8'))
  if not m: continue
@@ -62,14 +98,18 @@ for name,p in pages.items():
   assert img['alt'] and url not in seen and url.startswith('/assets/places/'),(name,url)
   assert img['aria-hidden']==str(i!=0).lower() and button['aria-pressed']==str(i==0).lower(),name
   seen.add(url)
+ trip=[x for x in json.loads(s.ld[0])['@graph'] if x['@type']=='TouristTrip']
+ assert len(trip)==1 and trip[0]['offers']['price']>0 and len(trip[0]['itinerary']['itemListElement'])==len(pts),name
+ trips+=1
  maps+=1
-assert maps==11*len(LANGS),maps
+assert maps==trips==11*len(LANGS),maps
 assert len({len(v) for v in photos.values()})==1
 assert (dist/'assets/vendor/leaflet.js').is_file()
-print(f'{len(pages)} pages; all internal href, anchors and static assets resolve; {maps} valid route maps ({maps//len(LANGS)} per language) with {len(photos["ru"])} gallery images')
+print(f'{len(pages)} pages ({", ".join(LANGS)}); all internal href, anchors and static assets resolve; {maps} valid route maps ({maps//len(LANGS)} per language) with {len(photos[DEFAULT])} gallery images')
+print(f'search: unique titles, descriptions, canonical + hreflang on every page, schema.org data parses, {len(sitemap)} URLs in sitemap.xml, robots.txt, {len(stubs)} old /en/ links forward')
 labels={'ru':('Что подготовить','Формат результата'),'en':('What to prepare','What you receive'),'tr':('Neler hazırlanmalı','Sonucun biçimi')}
 for L in LANGS:
- root=dist if L=='ru' else dist/L;pre='' if L=='ru' else '/'+L
+ root=dist/prefix(L).lstrip('/');pre=prefix(L)
  for sector in ['business','development','construction','logistics','medical']:
   sector_page=root/sector
   pages_of_services=list(sector_page.glob('*/index.html'))
@@ -80,4 +120,4 @@ for L in LANGS:
    html=service.read_text(encoding='utf-8')
    assert f'?sector={sector}&amp;service={service.parent.name}#brief' in html
    assert labels[L][0] in html and labels[L][1] in html,(L,service)
-print(f'15 service pages per language ({", ".join(LANGS)}) with scope, input checklist, outcome and preselected inquiry; no Russian left on EN/TR pages')
+print(f'15 service pages per language with scope, input checklist, outcome and preselected inquiry; no Russian text on any page')

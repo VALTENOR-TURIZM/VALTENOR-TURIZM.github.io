@@ -1,5 +1,5 @@
 // English content. Structure mirrors the Russian sources: sectors.mjs, services.mjs, places.mjs,
-// dist/assets/data.mjs + atlas-details.mjs (tour text and routes). Ids, colours, prices and coordinates come from the Russian files.
+// data.mjs + atlas-details.mjs (tour text and routes). Ids, colours, prices and coordinates come from those files.
 const service=(id,name,asset,lead,fit,scope,inputs,result,question,answer)=>({id,name,asset,lead,fit,scope:scope.split('|'),inputs:inputs.split('|'),result,question,answer});
 
 export const tours={

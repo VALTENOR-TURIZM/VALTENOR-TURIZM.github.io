@@ -1,6 +1,10 @@
-// Interface text for every language the site is built in. Content (sectors, services, tours, routes,
-// gallery captions) lives in sectors.mjs / services.mjs / places.mjs / dist/assets for Russian and in content/<lang>.mjs.
-export const langs=['ru','en','tr'];
+// Interface text per language. Content (sectors, services, tours, routes, gallery captions) lives in
+// content/<lang>.mjs; the Russian originals in sectors.mjs / services.mjs / places.mjs / data.mjs / atlas-details.mjs
+// also hold the shared ids, prices, colours and coordinates.
+// Published languages: the first one is served at the site root, the others under /<lang>/.
+// Russian is kept here but not published; add 'ru' to the list to bring it back at /ru/.
+export const langs=['en','tr'];
+export const defaultLang=langs[0];
 export const langNames={ru:'Русский',en:'English',tr:'Türkçe'};
 const ruPlural=(n,one,few,many)=>n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many;
 
@@ -36,7 +40,7 @@ ru:{
  tripFaq:[['Можно изменить маршрут под себя?','Да. Каждое путешествие собирается индивидуально: меняем длительность, темп, отели и состав дней под ваши пожелания.'],['Что входит в стоимость?','Проживание в отелях 5* и лучших бутик-отелях региона, частные трансферы, персональный гид и вся программа маршрута. Международные перелёты, визы и страховка оплачиваются отдельно — их мы тоже организуем.'],['Как проходит бронирование?','Подготовьте запрос ниже. Мы письменно подтвердим даты, отели и стоимость, а условия оплаты и отмены зафиксируем в договоре.'],['Когда лучше бронировать?','Чем раньше, тем шире выбор: в высокий сезон лучшие отели и гидов бронируют за 3–6 месяцев.']],
  openSector:'Открыть направление',serviceTerms:'Услуга и условия',
  reviewsEyebrow:'ОПЫТ РАБОТЫ С КОМПАНИЕЙ',reviews:'Отзывы',reviewsLead:'Впечатления клиентов, согласившихся на публикацию.',writeReview:'Подготовить отзыв',yourReview:'Ваш отзыв',reviewPh:'Расскажите, с чем обратились и что оказалось полезным. Не указывайте личные данные.',draft:'Подготовить черновик',reviewCopyLabel:'Текст отзыва для копирования',reviewNote:'Отзыв не отправляется и не публикуется автоматически.',
- homeTitle:'Отрасли и путешествия',homeDesc:'Шесть направлений: туризм, бизнес, девелопмент, строительство, логистика и медицинская координация.',
+ homeTitle:'Отрасли и путешествия',seoHome:'VALTENOR İstanbul | Люкс-путешествия и бизнес-консалтинг в Турции',seoTravel:'Частные люкс-путешествия из Стамбула | VALTENOR',seoRoute:(place,country)=>`${place}, ${country}: частное люкс-путешествие | VALTENOR`,routeDesc:(intro,n,from)=>`${intro} Частная поездка на ${n} ${ruPlural(n,'день','дня','дней')} с отелями 5*, личным гидом и трансферами, ${from} на человека.`,seoSector:name=>`${name} в Стамбуле | VALTENOR`,seoService:name=>`${name} | VALTENOR İstanbul`,homeDesc:'Шесть направлений: туризм, бизнес, девелопмент, строительство, логистика и медицинская координация.',
  homeEyebrow:'СТАМБУЛ · ТУРЦИЯ',homeH1:'Ваши проекты.<br>Ваши маршруты.',homeLead:'Стамбул как отправная точка: спланируйте поездку, выход на новый рынок, стройку или международную доставку.',
  chooseSector:'Выбрать направление',homeCaption:'Босфор · Стамбул',showcaseLabel:'Путешествия и услуги для бизнеса',startEyebrow:'С ЧЕГО НАЧАТЬ',startTitle:'Поездка или проект?',startLead:'Сравните туристические маршруты по программе и сезону. Для деловой задачи выберите услугу и подготовьте вводные.',
  card1Eyebrow:'11 МАРШРУТОВ',card1Title:'От Босфора до саванны',card1Text:'Программы по дням, сезон, нагрузка и условия поездки.',card1Link:'Посмотреть маршруты',
@@ -87,7 +91,7 @@ en:{
  prevSlide:'Previous slide',nextSlide:'Next slide',mapOf:'Map of key places: ',mapLoading:'Loading map…',map:'Map',toSlides:'Back to slides',keyPlaces:'Key places',
  mapNote:'The dotted line shows the order of stops. Select a marker to see the place.',gmaps:'Route in Google Maps ↗',
  routeTerms:'Route and terms',
- travelTitle:'Travel',travelDesc:'Eleven routes: cities, mountains, expeditions and safari. A separate page for every journey.',
+ travelTitle:'Travel',travelDesc:'Eleven luxury private journeys from Istanbul: Cappadocia, the Bosphorus, the Dolomites, Kyoto, Iceland, Oman, Morocco, Lofoten, Georgia, Uzbekistan and a Maasai Mara safari. 5-star hotels, personal guide and transfers.',
  carousel:'Destination carousel',explore:'Explore',atlasLabel:'DESTINATION ATLAS',prevDest:'Previous destination',nextDest:'Next destination',pause:'Pause autoplay',catalog:'ROUTE CATALOGUE',
  searchLabel:'Find a trip',where:'Where',allDest:'All destinations',fromDate:'From',format:'Style',anyFormat:'Any style',findTrip:'Find a trip',
  kinds:{mountains:'Mountains',culture:'Culture',expedition:'Expedition',safari:'Safari'},
@@ -98,7 +102,7 @@ en:{
  tripFaq:[['Can the route be tailored?','Yes. Every journey is planned individually: we adjust the length, pace, hotels and daily plan to your wishes.'],['What does the price include?','Five-star and leading boutique hotels, private transfers, a personal guide and the full programme of the route. International flights, visas and insurance are paid separately, and we can arrange them too.'],['How does booking work?','Prepare a request below. We confirm dates, hotels and the price in writing, and set out the payment and cancellation terms in a contract.'],['When should I book?','The earlier, the wider the choice: in high season the best hotels and guides are booked 3–6 months ahead.']],
  openSector:'Open section',serviceTerms:'Service and terms',
  reviewsEyebrow:'WORKING WITH US',reviews:'Reviews',reviewsLead:'Impressions from clients who agreed to have them published.',writeReview:'Write a review',yourReview:'Your review',reviewPh:'Tell us what you came to us with and what was useful. Do not include personal details.',draft:'Prepare a draft',reviewCopyLabel:'Review text to copy',reviewNote:'Reviews are not sent or published automatically.',
- homeTitle:'Industries and travel',homeDesc:'Six areas: travel, business, development, construction, logistics and medical coordination.',
+ homeTitle:'Industries and travel',homeDesc:'Istanbul-based VALTENOR plans luxury private tours with 5-star hotels and personal guides, and advises on business, development, construction, logistics and medical trips in Türkiye.',seoHome:'VALTENOR İstanbul | Luxury Private Tours & Business Consulting in Türkiye',seoTravel:'Luxury Private Tours from Istanbul: 11 Journeys | VALTENOR',seoRoute:(place,country)=>`${place}, ${country}: Luxury Private Tour | VALTENOR`,routeDesc:(intro,n,from)=>`${intro} Private ${n}-day trip with 5-star hotels, a personal guide and transfers, ${from} per person.`,seoSector:name=>`${name} in Istanbul, Türkiye | VALTENOR`,seoService:name=>`${name} in Türkiye | VALTENOR İstanbul`,
  homeEyebrow:'ISTANBUL · TÜRKİYE',homeH1:'Your projects.<br>Your routes.',homeLead:'Istanbul as your starting point: plan a trip, a market entry, a construction project or an international shipment.',
  chooseSector:'Choose an area',homeCaption:'Bosphorus · Istanbul',showcaseLabel:'Travel and business services',startEyebrow:'WHERE TO START',startTitle:'A trip or a project?',startLead:'Compare travel routes by programme and season. For a business task, choose a service and prepare the key facts.',
  card1Eyebrow:'11 ROUTES',card1Title:'From the Bosphorus to the savannah',card1Text:'Day-by-day programmes, season, effort level and travel terms.',card1Link:'See the routes',
@@ -149,7 +153,7 @@ tr:{
  prevSlide:'Önceki görsel',nextSlide:'Sonraki görsel',mapOf:'Önemli yerlerin haritası: ',mapLoading:'Harita yükleniyor…',map:'Harita',toSlides:'Görsellere dön',keyPlaces:'Önemli yerler',
  mapNote:'Kesikli çizgi durakların sırasını gösterir. Yeri görmek için bir işarete dokunun.',gmaps:'Google Haritalar’da rota ↗',
  routeTerms:'Rota ve koşullar',
- travelTitle:'Seyahat',travelDesc:'On bir rota: şehirler, dağlar, keşif gezileri ve safari. Her yolculuk için ayrı bir sayfa.',
+ travelTitle:'Seyahat',travelDesc:'İstanbul’dan on bir lüks özel yolculuk: Kapadokya, Boğaz, Dolomitler, Kyoto, İzlanda, Umman, Fas, Lofoten, Gürcistan, Özbekistan ve Masai Mara safarisi. 5 yıldızlı oteller, kişisel rehber ve transferler.',
  carousel:'Destinasyon galerisi',explore:'Keşfet',atlasLabel:'DESTİNASYON ATLASI',prevDest:'Önceki destinasyon',nextDest:'Sonraki destinasyon',pause:'Otomatik geçişi duraklat',catalog:'ROTA KATALOĞU',
  searchLabel:'Seyahat bul',where:'Nereye',allDest:'Tüm destinasyonlar',fromDate:'Hangi tarihten',format:'Tür',anyFormat:'Tüm türler',findTrip:'Seyahat bul',
  kinds:{mountains:'Dağ',culture:'Kültür',expedition:'Keşif',safari:'Safari'},
@@ -160,7 +164,7 @@ tr:{
  tripFaq:[['Rota bana göre değiştirilebilir mi?','Evet. Her yolculuk kişiye özel planlanır: süreyi, tempoyu, otelleri ve gün planını isteklerinize göre düzenleriz.'],['Fiyata neler dahil?','5 yıldızlı ve bölgenin en iyi butik otellerinde konaklama, özel transferler, kişisel rehber ve rotanın tüm programı. Uluslararası uçuşlar, vize ve sigorta ayrıca ücretlendirilir; bunları da biz ayarlayabiliriz.'],['Rezervasyon nasıl yapılır?','Aşağıdan bir talep hazırlayın. Tarihleri, otelleri ve fiyatı yazılı olarak onaylar, ödeme ve iptal koşullarını sözleşmede belirleriz.'],['Ne zaman rezervasyon yapmalıyım?','Ne kadar erken, o kadar çok seçenek: yüksek sezonda en iyi oteller ve rehberler 3–6 ay önceden dolar.']],
  openSector:'Bölümü aç',serviceTerms:'Hizmet ve koşullar',
  reviewsEyebrow:'BİZİMLE ÇALIŞMAK',reviews:'Yorumlar',reviewsLead:'Yayınlanmasına izin veren müşterilerimizin izlenimleri.',writeReview:'Yorum hazırla',yourReview:'Yorumunuz',reviewPh:'Bize hangi konuda başvurduğunuzu ve nelerin işe yaradığını anlatın. Kişisel bilgi yazmayın.',draft:'Taslak hazırla',reviewCopyLabel:'Kopyalanacak yorum metni',reviewNote:'Yorum otomatik olarak gönderilmez ve yayınlanmaz.',
- homeTitle:'Sektörler ve seyahat',homeDesc:'Altı alan: turizm, iş danışmanlığı, gayrimenkul geliştirme, inşaat, lojistik ve sağlık koordinasyonu.',
+ homeTitle:'Sektörler ve seyahat',homeDesc:'İstanbul merkezli VALTENOR, 5 yıldızlı oteller ve kişisel rehberlerle lüks özel turlar planlar; Türkiye’de iş, proje geliştirme, inşaat, lojistik ve sağlık seyahatleri için danışmanlık verir.',seoHome:'VALTENOR İstanbul | Lüks Özel Turlar ve Türkiye’de İş Danışmanlığı',seoTravel:'İstanbul’dan Lüks Özel Turlar: 11 Rota | VALTENOR',seoRoute:(place,country)=>`${place}, ${country}: Lüks Özel Tur | VALTENOR`,routeDesc:(intro,n,from)=>`${intro} 5 yıldızlı oteller, kişisel rehber ve transferlerle ${n} günlük özel yolculuk, kişi başı ${from}.`,seoSector:name=>`İstanbul’da ${name.toLocaleLowerCase('tr')} | VALTENOR`,seoService:name=>`${name} | VALTENOR İstanbul`,
  homeEyebrow:'İSTANBUL · TÜRKİYE',homeH1:'Projeleriniz.<br>Rotalarınız.',homeLead:'Başlangıç noktası İstanbul: bir seyahati, yeni bir pazara girişi, bir inşaatı ya da uluslararası bir sevkiyatı planlayın.',
  chooseSector:'Alan seçin',homeCaption:'Boğaz · İstanbul',showcaseLabel:'Seyahat ve iş hizmetleri',startEyebrow:'NEREDEN BAŞLAMALI',startTitle:'Seyahat mi, proje mi?',startLead:'Turistik rotaları programa ve mevsime göre karşılaştırın. İş konuları için bir hizmet seçin ve temel bilgileri hazırlayın.',
  card1Eyebrow:'11 ROTA',card1Title:'Boğaz’dan savanaya',card1Text:'Gün gün programlar, mevsim, zorluk derecesi ve seyahat koşulları.',card1Link:'Rotaları görün',
