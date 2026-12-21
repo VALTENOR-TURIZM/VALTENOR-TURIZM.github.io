@@ -59,7 +59,7 @@ DRAW = """async c=>{
  card.style.setProperty('--accent',c.accent);card.classList.toggle('rtl',c.dir==='rtl');
  const kicker=card.querySelector('.kicker'),cut=c.kicker.indexOf(' / ');
  // Coordinates after the country read left to right, also inside right-to-left text.
- if(cut>0&&/\d/.test(c.kicker.slice(cut))){const ltr=document.createElement('span');ltr.dir='ltr';ltr.textContent=c.kicker.slice(cut+3);kicker.replaceChildren(c.kicker.slice(0,cut+3),ltr)}else kicker.textContent=c.kicker;
+ if(cut>0&&/[0-9]/.test(c.kicker.slice(cut))){const ltr=document.createElement('span');ltr.dir='ltr';ltr.textContent=c.kicker.slice(cut+3);kicker.replaceChildren(c.kicker.slice(0,cut+3),ltr)}else kicker.textContent=c.kicker;
  card.querySelector('.kicker').style.display=c.kicker?'':'none';
  const title=card.querySelector('.title');title.textContent=c.title;
  card.querySelector('.lead').textContent=c.lead;

@@ -1,5 +1,5 @@
 {
- "site": "valtenor-turizm.github.io",
+ "site": "valtenor-projects.com",
  "mark": "<svg class=brand-mark viewBox=\"0 0 48 48\" width=40 height=40 aria-hidden=true focusable=false><g class=bm-dial><path class=bm-ring fill=none stroke=\"#e9eed8\" stroke-opacity=\".62\" stroke-width=\".9\" d=\"M28.16 4.44A20 20 0 1 1 19.84 4.44\" pathLength=100></path><path class=bm-scale fill=none stroke=\"#e9eed8\" stroke-opacity=\".38\" stroke-width=\".45\" stroke-linecap=round d=\"M28.30 7.97L28.56 7.00M32.30 9.62L32.80 8.76M38.38 15.70L39.24 15.20M40.03 19.70L41.00 19.44M39.30 24.00L41.60 24.00M40.03 28.30L41.00 28.56M38.38 32.30L39.24 32.80M35.74 35.74L36.45 36.45M32.30 38.38L32.80 39.24M28.30 40.03L28.56 41.00M19.70 40.03L19.44 41.00M15.70 38.38L15.20 39.24M12.26 35.74L11.55 36.45M9.62 32.30L8.76 32.80M7.97 28.30L7.00 28.56M8.70 24.00L6.40 24.00M7.97 19.70L7.00 19.44M9.62 15.70L8.76 15.20M15.70 9.62L15.20 8.76M19.70 7.97L19.44 7.00\" pathLength=100></path></g><path class=bm-v fill=\"#eef1e2\" stroke=\"#eef1e2\" stroke-width=\".3\" d=\"M14.2 13H17.4L24.6 30.9L32.9 13H33.9L24.3 35.2H23.7Z\" pathLength=100></path><path class=bm-serif fill=none stroke=\"#eef1e2\" stroke-width=\".8\" d=\"M13.2 13H18.8M31.8 13H34.8\" pathLength=100></path><circle class=bm-pulse cx=24 cy=38.9 r=.95 fill=none stroke=\"#dfe9bb\" stroke-width=\".5\" opacity=0></circle><circle class=bm-dot cx=24 cy=38.9 r=.95 fill=\"#dfe9bb\"></circle><g class=bm-star-turn><path class=bm-star fill=\"#dfe9bb\" d=\"M24 .4 24.8 3.7 26.8 4.5 24.8 5.3 24 8.6 23.2 5.3 21.2 4.5 23.2 3.7Z\"></path></g></svg>",
  "covers": [
   {
@@ -353,6 +353,16 @@
    "accent": "#dfe9bb"
   },
   {
+   "file": "og/en-privacy.jpg",
+   "lang": "en",
+   "dir": "ltr",
+   "photo": "company-setup.webp",
+   "kicker": "PRIVACY",
+   "title": "How we handle your data",
+   "lead": "This website sets no cookies, runs no analytics and sends nothing you type to us automatically. Below is the full notice under Türkiye’s data protection law (KVKK) and, for visitors from the EU, the GDPR.",
+   "accent": "#dfe9bb"
+  },
+  {
    "file": "og/tr-travel.jpg",
    "lang": "tr",
    "dir": "ltr",
@@ -700,6 +710,16 @@
    "kicker": "İLETİŞİM",
    "title": "Konuşmaya başlayalım",
    "lead": "Bir alan seçin ve işi kısaca anlatın.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/tr-privacy.jpg",
+   "lang": "tr",
+   "dir": "ltr",
+   "photo": "company-setup.webp",
+   "kicker": "GİZLİLİK",
+   "title": "Verilerinizi nasıl işliyoruz",
+   "lead": "Bu site çerez kullanmaz, analiz aracı çalıştırmaz ve yazdıklarınızı bize otomatik olarak göndermez. Aşağıda 6698 sayılı KVKK ve AB’den gelen ziyaretçiler için GDPR kapsamındaki aydınlatma metninin tamamı yer alıyor.",
    "accent": "#dfe9bb"
   },
   {
@@ -1053,6 +1073,16 @@
    "accent": "#dfe9bb"
   },
   {
+   "file": "og/de-privacy.jpg",
+   "lang": "de",
+   "dir": "ltr",
+   "photo": "company-setup.webp",
+   "kicker": "DATENSCHUTZ",
+   "title": "Wie wir mit Ihren Daten umgehen",
+   "lead": "Diese Website setzt keine Cookies, nutzt keine Analysewerkzeuge und sendet nichts, was Sie eingeben, automatisch an uns. Unten finden Sie die vollständige Erklärung nach dem türkischen Datenschutzgesetz (KVKK) und, für Besucher aus der EU, nach der DSGVO.",
+   "accent": "#dfe9bb"
+  },
+  {
    "file": "og/fr-travel.jpg",
    "lang": "fr",
    "dir": "ltr",
@@ -1403,6 +1433,16 @@
    "accent": "#dfe9bb"
   },
   {
+   "file": "og/fr-privacy.jpg",
+   "lang": "fr",
+   "dir": "ltr",
+   "photo": "company-setup.webp",
+   "kicker": "CONFIDENTIALITÉ",
+   "title": "Comment nous traitons vos données",
+   "lead": "Ce site ne dépose aucun cookie, n’utilise aucun outil d’analyse et ne nous transmet automatiquement rien de ce que vous saisissez. Voici la politique complète, établie selon la loi turque sur la protection des données (KVKK) et, pour les visiteurs de l’Union européenne, selon le RGPD.",
+   "accent": "#dfe9bb"
+  },
+  {
    "file": "og/ar-travel.jpg",
    "lang": "ar",
    "dir": "rtl",
@@ -1750,6 +1790,16 @@
    "kicker": "تواصل معنا",
    "title": "لنتحدّث",
    "lead": "اختر مجالًا وصف المهمة باختصار.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/ar-privacy.jpg",
+   "lang": "ar",
+   "dir": "rtl",
+   "photo": "company-setup.webp",
+   "kicker": "الخصوصية",
+   "title": "كيف نتعامل مع بياناتك",
+   "lead": "لا يستخدم هذا الموقع ملفات تعريف الارتباط (الكوكيز) ولا أدوات التحليل، ولا يرسل إلينا تلقائيًا أي شيء تكتبه. فيما يلي السياسة الكاملة وفق قانون حماية البيانات الشخصية التركي (KVKK)، ووفق اللائحة العامة لحماية البيانات (GDPR) لزوار الاتحاد الأوروبي.",
    "accent": "#dfe9bb"
   }
  ]

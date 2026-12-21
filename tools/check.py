@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 import json,re,html as H
 # Published languages: the first is served at the site root, the others under /<lang>/ (see i18n.mjs).
 LANGS=['en','tr','de','fr','ar'];DEFAULT=LANGS[0]
-SITE='https://valtenor-turizm.github.io'
+SITE='https://valtenor-projects.com'
 lang_of=lambda path:next((l for l in LANGS[1:] if path==f'/{l}' or path.startswith(f'/{l}/')),DEFAULT)
 prefix=lambda l:'' if l==DEFAULT else '/'+l
 dist=Path('dist')
@@ -53,13 +53,14 @@ for name,s in parsed.items():
     assert actual.is_file(),(name,ref);continue
   assert k in parsed,(name,ref,k)
   if u.fragment: assert u.fragment in parsed[k].ids,(name,ref)
-assert len(pages)==35*len(LANGS),len(pages)
+assert len(pages)==36*len(LANGS),len(pages)
 for name,s in parsed.items():
  L=lang_of(name);assert s.lang==L,(name,s.lang)
  base=name[len(prefix(L)):] or '/'
  base=base if base.endswith('/') else base+'/'
  want=[(l,prefix(l)+base) for l in LANGS]
  assert s.switch==want*3,(name,s.switch,want)  # header, phone menu sheet and footer each carry one switcher
+ assert f'href="{prefix(L)}/privacy/"' in pages[name].read_text(encoding='utf-8'),('no privacy link in the footer',name)
  text=pages[name].read_text(encoding='utf-8')
  # Link previews: a branded 1200x630 JPEG cover per page (drawn by tools/og.py), named for this language and page.
  og=re.search(r'<meta property="og:image" content="([^"]+)">',text).group(1)
@@ -82,7 +83,7 @@ for name,p in stubs.items():
  target=name[3:] or '/'
  target=target if target.endswith('/') else target+'/'
  assert f'url={target}"' in p.read_text(encoding='utf-8') and (target.rstrip('/') or '/') in pages,(name,target)
-assert len(stubs) in (0,35),len(stubs)
+assert len(stubs) in (0,36),len(stubs)
 sitemap=re.findall(r'<loc>([^<]+)</loc>',(dist/'sitemap.xml').read_text(encoding='utf-8'))
 assert sorted(sitemap)==sorted(SITE+n+('/' if n!='/' else '') for n in pages),'sitemap does not match the pages'
 assert f'Sitemap: {SITE}/sitemap.xml' in (dist/'robots.txt').read_text(encoding='utf-8')
@@ -111,7 +112,22 @@ assert maps==trips==11*len(LANGS),maps
 assert len({len(v) for v in photos.values()})==1
 assert (dist/'assets/vendor/leaflet.js').is_file()
 print(f'{len(pages)} pages ({", ".join(LANGS)}); all internal href, anchors and static assets resolve; {maps} valid route maps ({maps//len(LANGS)} per language) with {len(photos[DEFAULT])} gallery images')
-print(f'search: unique titles, descriptions, canonical + hreflang on every page, schema.org data parses, {len(sitemap)} URLs in sitemap.xml, robots.txt, {len(stubs)} old /en/ links forward')
+# Page not found: /404.html (English) and /<lang>/404.html, never indexed; their links resolve like any page's.
+for L in LANGS:
+ f=dist/('404.html' if L==DEFAULT else L+'/404.html');text=f.read_text(encoding='utf-8');s=Scan();s.feed(text)
+ assert s.lang==L and '<meta name=robots content=noindex>' in text and not s.canonical and not s.alternates,f
+ assert not re.search('[А-Яа-яЁё]',text),f
+ for ref,switch in s.urls:
+  u=urlsplit(ref)
+  if u.scheme or u.netloc:continue
+  if not u.path:continue  # same-page anchors (#top) are checked by the browser tests
+  if not u.path.startswith('/assets/') and not switch:assert lang_of(u.path)==L,(f,ref)
+  k=u.path.rstrip('/') or '/'
+  assert (dist/u.path.lstrip('/')).is_file() or k in parsed,(f,ref)
+  if u.fragment:assert u.fragment in parsed[k].ids,(f,ref)
+assert 'location.replace' in (dist/'404.html').read_text(encoding='utf-8')
+assert (dist/'CNAME').read_text().strip()==urlsplit(SITE).netloc,'dist/CNAME must hold the site domain'
+print(f'search: unique titles, descriptions, canonical + hreflang on every page, schema.org data parses, {len(sitemap)} URLs in sitemap.xml, robots.txt, {len(stubs)} old /en/ links forward; 404 page in every language; CNAME '+urlsplit(SITE).netloc)
 labels={'ru':('Что подготовить','Формат результата'),'en':('What to prepare','What you receive'),'tr':('Neler hazırlanmalı','Sonucun biçimi'),'de':('Was Sie vorbereiten sollten','Was Sie erhalten'),'fr':('Ce qu’il faut préparer','Ce que vous recevez'),'ar':('ما ينبغي تجهيزه','ما تحصل عليه')}
 for L in LANGS:
  root=dist/prefix(L).lstrip('/');pre=prefix(L)
