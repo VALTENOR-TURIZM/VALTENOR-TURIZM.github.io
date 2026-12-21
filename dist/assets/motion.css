@@ -1,0 +1,47 @@
+/* Motion tokens and entrances (scroll entrances are triggered by motion.mjs).
+   style.css shortens every animation and transition for prefers-reduced-motion. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+
+/* Scroll entrance: fade and rise, children of a group 70ms apart (--i is set by motion.mjs). */
+.reveal{transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
+
+/* Divider lines draw from the left as their item enters. */
+:is(.daylist li,.numbered li,.steps article,.trip-facts>div,.detail-grid article,.name-grid li){position:relative;border-top-color:transparent}
+:is(.daylist li,.numbered li,.steps article,.trip-facts>div,.detail-grid article,.name-grid li)::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform-origin:left center;transition:transform .9s var(--ease-out) calc(var(--i,0)*70ms + 120ms)}
+.reveal-pending:is(.daylist li,.numbered li,.steps article,.trip-facts>div,.detail-grid article,.name-grid li)::before{transform:scaleX(0)}
+
+/* Figures count up from zero when the stats enter. The number stays in the page for screen readers and
+   search engines; the animated copy is drawn with a CSS counter. */
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.js .stat-num{--n:var(--to);counter-reset:n var(--n);transition:--n 1.6s var(--ease-out) calc(var(--i,0)*70ms + 100ms)}
+.js .stat-num::after{content:counter(n)}
+.js .stat-num>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.js .reveal-pending .stat-num{--n:0}
+
+/* "When to go" bars grow month by month. */
+.season-bars i.on{transform-origin:left center;transition:transform .7s var(--ease-out) calc(var(--i,0)*60ms + var(--m)*35ms)}
+.reveal-pending .season-bars i.on{transform:scaleX(0)}
+
+/* Istanbul photo on the home page: uncovered from the top instead of fading. The clip sits on the image,
+   not on the observed figure, because a fully clipped target never reports as visible. */
+.hub-media.reveal-pending{opacity:1;transform:none}
+.hub-media img{transition:clip-path 1s var(--ease-in-out),transform 1.4s var(--ease-out)}
+.hub-media.reveal-pending img{clip-path:inset(0 0 100% 0);transform:scale(1.08)}
+
+/* Route headline rises word by word on load, like the travel carousel title. */
+.dest-hero h1 .word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.dest-hero h1 .word b{display:inline-block;font-weight:inherit;animation:word .74s cubic-bezier(.15,.7,.24,1) both;animation-delay:calc(var(--j)*95ms + 120ms)}
+
+/* Answers open and close smoothly where the browser can animate to auto height. */
+@supports (interpolate-size:allow-keywords){
+ details{interpolate-size:allow-keywords}
+ details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .25s var(--ease-out),opacity .25s var(--ease-out),content-visibility .25s allow-discrete}
+ details[open]::details-content{block-size:auto;opacity:1}
+}
+
+/* Destination ticker: constant speed, pauses under the pointer or keyboard focus, static for reduced motion. */
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee 80s linear infinite}
+.marquee:focus-within .marquee-track{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.marquee:hover .marquee-track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}}

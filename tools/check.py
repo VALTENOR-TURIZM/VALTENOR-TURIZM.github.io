@@ -121,3 +121,19 @@ for L in LANGS:
    assert f'?sector={sector}&amp;service={service.parent.name}#brief' in html
    assert labels[L][0] in html and labels[L][1] in html,(L,service)
 print(f'15 service pages per language with scope, input checklist, outcome and preselected inquiry; no Russian text on any page')
+# Content sections: every route has four highlights, a stay note and the included list; the travel page has a
+# season row per route; home and about carry the four figures; every sector page explains its four stages.
+for L in LANGS:
+ root=dist/prefix(L).lstrip('/')
+ travel=(root/'travel/index.html').read_text(encoding='utf-8')
+ assert travel.count('class=season-row')==11 and 'class="section included"' in travel,L
+ for route in re.findall(r'class=season-row href="[^"]*/([a-z]+)/"',travel):
+  html=(root/route/'index.html').read_text(encoding='utf-8')
+  hl=re.search(r'class="section highlights".*?</section>',html,re.S)
+  assert hl and hl.group(0).count('<li>')==4 and 'class=stay' in hl.group(0),(L,route)
+  assert 'class="section included"' in html and html.count('class=word ')>=1,(L,route)
+ for page in ['index.html','about/index.html']:
+  assert re.search(r'(<li><b class=stat-num style="--to:\d+"><span>\d+</span></b><span>[^<]+</span></li>){4}',(root/page).read_text(encoding='utf-8')),(L,page)
+ for sector in ['business','development','construction','logistics','medical']:
+  assert (root/sector/'index.html').read_text(encoding='utf-8').count('class="numbered four timeline"')==1,(L,sector)
+print('content: 11 routes with highlights, stay and inclusions per language; season calendar; figures on home and about; stages on every sector page')

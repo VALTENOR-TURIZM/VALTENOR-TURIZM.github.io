@@ -8,3 +8,5 @@ export const tours=[
 export const price=n=>new Intl.NumberFormat('ru-RU').format(n)+' €';
 export const n2=n=>String(n).padStart(2,'0');
 export const duration=n=>n+' '+(n%100>=11&&n%100<=14?'дней':n%10===1?'день':n%10>=2&&n%10<=4?'дня':'дней');
+// Best travel months (1 = January) for the "When to go" calendar; matches each tour's season.
+export const bestMonths={dolomites:[6,7,8,9],cappadocia:[4,5,6,9,10],iceland:[5,6,7,8,9],kyoto:[3,4,5,10,11],oman:[1,2,3,10,11,12],istanbul:[4,5,6,9,10,11],georgia:[6,7,8,9],morocco:[3,4,5,10,11],norway:[6,7,8,9],kenya:[7,8,9,10],uzbekistan:[4,5,9,10]};

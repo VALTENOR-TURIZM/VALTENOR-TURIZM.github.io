@@ -85,8 +85,6 @@ const form=$('#inquiry');if(form){
  $('#download').onclick=()=>{const link=document.createElement('a'); const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));link.href=url;link.download=T.fileName;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
 }
 if(!reduced.matches&&'IntersectionObserver' in window){
- const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('reveal-pending');io.unobserve(e.target)}},{threshold:.12});
- for(const el of $$('section .section-top,.steps,.trip-facts')){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal','reveal-pending');io.observe(el)}}
  const dest=$('.destination');
  if(dest)window.addEventListener('scroll',()=>dest.style.setProperty('--scroll',Math.min(33,window.scrollY*.065)+'px'),{passive:true});
  for(const el of $$('.pill')){
