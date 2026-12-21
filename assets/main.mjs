@@ -70,7 +70,7 @@ const search=$('#search');if(search){
  const date=search.elements.date, form=$('#inquiry'), status=$('#filter-description');
  const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);date.min=local;
  search.addEventListener('submit',e=>{e.preventDefault();const picked=search.elements.where.value,type=search.elements.type.value;let n=0;
- for(const c of $$('.world-card')){const t=tours.find(t=>t.id===c.dataset.world);c.hidden=!!((picked&&t.id!==picked)||(type&&t.kind!==type));if(!c.hidden)n++}
+ for(const c of $$('.world-card[data-world]')){const t=tours.find(t=>t.id===c.dataset.world);c.hidden=!!((picked&&t.id!==picked)||(type&&t.kind!==type));if(!c.hidden)n++}
  status.textContent=n?T.matches.replace('{n}',n)+(date.value?T.datesNote:'')+T.groupNote:T.noMatches;
  form.elements.travelers.value=search.elements.people.value;form.elements.start.value=date.value;
  if(picked){form.elements.direction.value=tours.find(t=>t.id===picked).place;form.elements.direction.dispatchEvent(new Event('change',{bubbles:true}));}

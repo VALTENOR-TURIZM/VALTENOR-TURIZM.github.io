@@ -143,7 +143,6 @@ header nav{margin-left:auto}.lang-switch{display:flex;align-items:center;gap:2px
 .marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}.marquee-track{display:flex;width:max-content}.marquee ul{display:flex;list-style:none;margin:0;padding:0}.marquee li{display:flex;align-items:center;font-family:var(--font);font-size:clamp(18px,1rem + .7vw,26px);letter-spacing:-.015em;white-space:nowrap}.marquee li::after{content:"✦";font-size:.42em;color:var(--accent);margin:0 clamp(18px,2.6vw,38px)}.marquee a{color:var(--fg);text-decoration:none;transition:color .2s ease}
 @media (hover:hover) and (pointer:fine){.marquee a:hover{color:var(--accent)}}
 .featured-grid{margin-bottom:30px}
-@media(min-width:1001px){.featured-grid .world-card,.featured-grid .world-card:nth-child(n){grid-column:span 2}}
 .hub{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,100px);align-items:center;border-top:1px solid var(--line)}.hub h2{margin:18px 0 26px}.hub p{color:var(--dim);font-size:clamp(17px,1.4vw,20px);line-height:1.6;max-width:520px}.hub-media{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/2}.hub-media img{width:100%;height:100%;object-fit:cover;display:block}
 .season-list{display:grid}.season-head,.season-row{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:24px;align-items:center}.season-head{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:0 12px 12px}.season-head .months,.season-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.season-head .months span{text-align:center}.season-head b{font-weight:400}.season-head i{display:none;font-style:normal}
 .season-row{padding:14px 12px;border-top:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;transition:background-color .2s ease}.season-name{font-family:var(--font);font-size:clamp(17px,1rem + .2vw,19px);letter-spacing:-.01em;line-height:1.15;transition:color .2s ease}.season-name small{display:block;font-family:var(--font);font-size:13px;letter-spacing:0;color:var(--dim);margin-top:5px}.season-bars i{height:12px;border-radius:4px;background:#ffffff12}.season-bars i.on{background:var(--accent)}
@@ -157,3 +156,47 @@ header nav{margin-left:auto}.lang-switch{display:flex;align-items:center;gap:2px
 @media(max-width:600px){.numbered,.name-grid{grid-template-columns:1fr}}
 /* The map script adds Leaflet's stylesheet after this one, so these rules need the extra class to keep the site font. */
 .route-map.leaflet-container,.route-map .leaflet-bar a{font-family:var(--font)}
+/* Travel cards: portrait photo cards with the copy laid over the picture, 4 / 3 / 2 per row.
+   The description opens on hover or keyboard focus; touch screens show it all the time (phones leave it out). */
+.world-grid.trip-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.world-grid.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.world-grid.trip-grid>.trip-card{grid-column:auto;display:block;position:relative;aspect-ratio:3/4;border-radius:20px;background:#151b17}
+.trip-card>a{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:clamp(14px,1.4vw,20px);color:#fff;text-decoration:none;isolation:isolate}
+.trip-card .scene-media{position:absolute;inset:0;z-index:-1;aspect-ratio:auto}
+.trip-card .scene-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0f0cf2 0%,#0a0f0cb8 32%,#0a0f0c00 62%),linear-gradient(180deg,#0a0f0c8c 0%,#0a0f0c00 26%)}
+.trip-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.trip-kind{padding:6px 11px;border:1px solid #ffffff38;border-radius:99px;background:#0b120f73;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:10.5px;font-weight:600;letter-spacing:.12em;line-height:1.2;text-transform:uppercase}
+.trip-index{font-size:12px;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:#ffffffb3}
+.trip-card .world-copy{padding:0;flex:0 0 auto;display:flex;flex-direction:column}
+.trip-card .eyebrow{color:var(--accent)}
+.trip-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+.trip-card h3{margin:0;font-size:clamp(1.25rem,1rem + .55vw,1.6rem);line-height:1.12;letter-spacing:-.01em}
+.trip-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff59;font-size:16px;transition:transform .35s var(--ease-out),background-color .25s ease,color .25s ease,border-color .25s ease}
+.trip-more{display:grid;grid-template-rows:1fr;overflow:hidden}
+.trip-more p,.trip-card .trip-more p{min-height:0;max-width:none;margin:0;padding-top:10px;font-size:14px;line-height:1.5;color:#ffffffcc}
+.trip-card .world-meta{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff2e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;color:#ffffffe0}
+.trip-card .world-meta span:last-child{color:var(--accent)}
+.trip-custom{border-style:dashed;background:radial-gradient(110% 80% at 88% 8%,#dfe9bb42,#dfe9bb00 62%),repeating-radial-gradient(circle at 88% 8%,#ffffff17 0 1px,#ffffff00 1px 26px),#141a16}
+.trip-custom>a{color:var(--fg)}
+.trip-custom p{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--dim)}
+@media (hover:hover) and (pointer:fine){
+ .trip-more{grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease-out),opacity .3s ease}
+ .trip-card:hover .trip-more,.trip-card:focus-within .trip-more{grid-template-rows:1fr;opacity:1}
+ .trip-card:hover .trip-go,.trip-card:focus-within .trip-go{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#111511}
+}
+@media(max-width:1099px){.world-grid.trip-grid:not(.featured-grid){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:699px){
+ .world-grid.trip-grid:not(.featured-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .world-grid.featured-grid{gap:10px}
+ .world-grid.trip-grid>.trip-card{border-radius:16px}
+ .trip-card>a{padding:12px}
+ .trip-grid:not(.featured-grid) :is(.trip-more,.trip-go,.trip-index),.trip-custom p{display:none}
+ .trip-card h3{font-size:17px}
+ .trip-card .world-meta{margin-top:10px;padding-top:9px;font-size:12px;flex-direction:column;align-items:flex-start}
+ .trip-kind{font-size:9.5px;padding:5px 9px}
+ .world-grid.featured-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;overflow-y:hidden;padding-bottom:20px;margin-bottom:10px;scroll-snap-type:x mandatory;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scroll-padding-inline:var(--edge);scrollbar-width:none}
+ .world-grid.featured-grid::-webkit-scrollbar{display:none}
+ .featured-grid>.trip-card{scroll-snap-align:start}
+ .featured-grid .trip-card h3{font-size:21px}
+ .featured-grid .trip-card .world-meta{flex-direction:row}
+}
