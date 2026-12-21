@@ -88,10 +88,10 @@ if(head){
  const root=document.documentElement,veil=document.getElementById('veil'),still=matchMedia('(prefers-reduced-motion: reduce)');
  const clear=()=>root.classList.remove('veil','veil-intro','veil-arrive','veil-out','leaving','leaving-in');
  let lifted=false;
- const lift=()=>{if(lifted)return;lifted=true;root.classList.add('veil-out');setTimeout(clear,850)};
+ const lift=()=>{if(lifted)return;lifted=true;root.classList.add('veil-out');setTimeout(clear,950)};
  if(veil&&root.classList.contains('veil')){
   if(root.classList.contains('veil-intro')){veil.addEventListener('click',lift);addEventListener('keydown',lift,{once:true});setTimeout(lift,1750)}
-  else setTimeout(lift,200);
+  else setTimeout(lift,650); // the logo stays readable for a moment on the new page
  }
  const internal=a=>{
   if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return null;
@@ -107,7 +107,7 @@ if(head){
   try{sessionStorage.setItem('vt','1')}catch{}
   clear();root.classList.add('leaving');
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('leaving-in')));
-  setTimeout(()=>{location.href=url.href},470);
+  setTimeout(()=>{location.href=url.href},640);
  });
  addEventListener('pageshow',e=>{if(e.persisted)clear()});
  const fetched=new Set([location.pathname]);
@@ -119,4 +119,13 @@ if(head){
  };
  document.addEventListener('pointerover',ahead,{passive:true});
  document.addEventListener('touchstart',ahead,{passive:true});
+}
+
+// Language picker: a <details> menu in the header. Close it on Escape (focus returns to its button),
+// on a click elsewhere and when focus moves out of it.
+for(const pick of document.querySelectorAll('.lang-pick')){
+  const summary=pick.querySelector('summary');
+  document.addEventListener('click',e=>{if(pick.open&&!pick.contains(e.target))pick.open=false});
+  pick.addEventListener('keydown',e=>{if(e.key==='Escape'&&pick.open){e.preventDefault();pick.open=false;summary.focus()}});
+  pick.addEventListener('focusout',e=>{if(pick.open&&e.relatedTarget&&!pick.contains(e.relatedTarget))pick.open=false});
 }
