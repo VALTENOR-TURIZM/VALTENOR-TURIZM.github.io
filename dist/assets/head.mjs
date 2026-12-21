@@ -80,3 +80,43 @@ if(head){
   addEventListener('pageshow',e=>{if(e.persisted&&sheet.open){clearTimeout(timer);sheet.classList.remove('is-open');sheet.close();root.classList.remove('menu-open');button.setAttribute('aria-expanded','false')}});
  }
 }
+
+// Logo curtain (styles in corporate.css; the early script in <head> sets html.veil-intro or html.veil-arrive).
+// Lifts after the entrance or, after a page change, after a short beat. Following a link to another page of
+// the site lowers it first, then navigates. Pages are fetched ahead on hover so the change stays quick.
+{
+ const root=document.documentElement,veil=document.getElementById('veil'),still=matchMedia('(prefers-reduced-motion: reduce)');
+ const clear=()=>root.classList.remove('veil','veil-intro','veil-arrive','veil-out','leaving','leaving-in');
+ let lifted=false;
+ const lift=()=>{if(lifted)return;lifted=true;root.classList.add('veil-out');setTimeout(clear,850)};
+ if(veil&&root.classList.contains('veil')){
+  if(root.classList.contains('veil-intro')){veil.addEventListener('click',lift);addEventListener('keydown',lift,{once:true});setTimeout(lift,1750)}
+  else setTimeout(lift,200);
+ }
+ const internal=a=>{
+  if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return null;
+  const url=new URL(a.href,location.href);
+  if(url.origin!==location.origin||!/\/$|\.html$/.test(url.pathname))return null;
+  return url;
+ };
+ document.addEventListener('click',e=>{
+  if(!veil||still.matches||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const url=internal(e.target.closest('a[href]'));
+  if(!url||(url.pathname===location.pathname&&url.search===location.search))return;
+  e.preventDefault();
+  try{sessionStorage.setItem('vt','1')}catch{}
+  clear();root.classList.add('leaving');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('leaving-in')));
+  setTimeout(()=>{location.href=url.href},470);
+ });
+ addEventListener('pageshow',e=>{if(e.persisted)clear()});
+ const fetched=new Set([location.pathname]);
+ const ahead=e=>{
+  const url=internal(e.target.closest?.('a[href]'));
+  if(!url||fetched.has(url.pathname))return;
+  fetched.add(url.pathname);
+  const link=document.createElement('link');link.rel='prefetch';link.href=url.pathname;document.head.append(link);
+ };
+ document.addEventListener('pointerover',ahead,{passive:true});
+ document.addEventListener('touchstart',ahead,{passive:true});
+}

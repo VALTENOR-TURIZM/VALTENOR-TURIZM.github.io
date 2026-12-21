@@ -45,3 +45,8 @@
 .marquee:focus-within .marquee-track{animation-play-state:paused}
 @media (hover:hover) and (pointer:fine){.marquee:hover .marquee-track{animation-play-state:paused}}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee{overflow-x:auto}.marquee ul[aria-hidden]{display:none}}
+
+/* About: the city photo opens from a narrower frame as it enters. */
+.photo-band.reveal-pending{opacity:1;transform:none}
+.photo-band img{transition:clip-path 1.1s var(--ease-in-out),transform 1.4s var(--ease-out)}
+.photo-band.reveal-pending img{clip-path:inset(0 8% round 24px);transform:scale(1.06)}

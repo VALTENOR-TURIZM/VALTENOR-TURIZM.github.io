@@ -5,12 +5,13 @@
 const singles=[
  '.section-top','.method>div:first-child','.method .lede','.faq>div:first-child','.request>div:first-child',
  '.program>.eyebrow','.program>h2','.corp-intro>div:first-child','.sector-process>div:first-child',
- '.action-panel>div','.composer','.faq-aside','.stay','.hub-copy','.hub-media','.related-nav h2','.feature-scene','.who-text'
+ '.action-panel>div','.composer','.faq-aside','.stay','.hub-copy','.hub-media','.related-nav h2','.feature-scene','.who-text',
+ '.photo-band','.xp','.approach-side','.approach-copy>p','.voice-head','.review-card'
 ].join();
 const groups=[
  '.world-grid','.sector-grid','.showcase-grid','.steps','.trip-facts','.detail-grid','.daylist',
  '.faq>div:last-child','.service-checklists','.brief-list','.numbered','.stats','.season-list',
- '.included-lists ul','.name-grid','.link-cards','.mini-steps','.foot-cols','.foot-word'
+ '.included-lists ul','.name-grid','.link-cards','.mini-steps','.foot-cols','.foot-word','.approach-points','.review-row'
 ].join();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
  const fold=innerHeight;
