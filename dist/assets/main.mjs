@@ -26,7 +26,7 @@ if(hero){
    if(inflight){pending=next+1;return}
    inflight=true;
    const t=tours[next], card=buttons[next],pic=await preload(next), mobile=innerWidth<760;
-   const pos=card.getBoundingClientRect(), layer=images[1-active];layer.src=pic.src;
+   const pos=card.getBoundingClientRect(), layer=images[1-active];layer.style.setProperty('--fx',t.fx||'50%');layer.src=pic.src;
    if(!reduced.matches&&pos.width>0&&pos.bottom>0&&pos.top<innerHeight){
       const flight=document.createElement('img');flight.className='flight';flight.src=pic.src;flight.alt='';hero.append(flight);
       const box=hero.getBoundingClientRect(), w=hero.clientWidth,h=hero.clientHeight;

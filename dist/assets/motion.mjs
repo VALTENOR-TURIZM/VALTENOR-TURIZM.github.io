@@ -10,7 +10,7 @@ const singles=[
 const groups=[
  '.world-grid','.sector-grid','.showcase-grid','.steps','.trip-facts','.detail-grid','.daylist',
  '.faq>div:last-child','.service-checklists','.brief-list','.numbered','.stats','.season-list',
- '.included-lists ul','.name-grid','.link-cards','.mini-steps'
+ '.included-lists ul','.name-grid','.link-cards','.mini-steps','.foot-cols','.foot-word'
 ].join();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
  const fold=innerHeight;

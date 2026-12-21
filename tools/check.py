@@ -59,7 +59,7 @@ for name,s in parsed.items():
  base=name[len(prefix(L)):] or '/'
  base=base if base.endswith('/') else base+'/'
  want=[(l,prefix(l)+base) for l in LANGS]
- assert s.switch==want*2,(name,s.switch,want)  # header and the phone menu sheet each carry one switcher
+ assert s.switch==want*3,(name,s.switch,want)  # header, phone menu sheet and footer each carry one switcher
  text=pages[name].read_text(encoding='utf-8')
  # Link previews: a branded 1200x630 JPEG cover per page (drawn by tools/og.py), named for this language and page.
  og=re.search(r'<meta property="og:image" content="([^"]+)">',text).group(1)
