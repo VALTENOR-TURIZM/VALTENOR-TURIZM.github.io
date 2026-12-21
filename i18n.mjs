@@ -124,7 +124,7 @@ en:{
  // Sections added in the content update
  destinations:'Destinations',
  statsLabel:'VALTENOR in numbers',stats:['countries','private journeys','areas of work','business services'],
- featuredEyebrow:'FEATURED JOURNEYS',featuredTitle:'Three ways<br>to begin.',featuredLead:'A city of two continents, the quiet of Kyoto and the Maasai Mara in the season of the Great Migration.',featuredLink:'All 11 journeys',
+ customKind:'On request',customEyebrow:'Private route',customTitle:'A journey of your own',customText:'Another country, other dates or a different pace: we design a private route around you.',featuredEyebrow:'FEATURED JOURNEYS',featuredTitle:'Three ways<br>to begin.',featuredLead:'A city of two continents, the quiet of Kyoto and the Maasai Mara in the season of the Great Migration.',featuredLink:'All 11 journeys',
  whyEyebrow:'WHY VALTENOR',whyTitle:'Quiet,<br>exact, private.',
  why:[['One partner in Türkiye','Travel, business, construction and logistics handled by one Istanbul company and one contact.'],['Private by default','No group tours and no shared projects: every plan is made for you alone.'],['Terms in writing','Dates, scope and price are fixed in a contract before anything starts.'],['Discretion','Your details go only to the hotels, guides and specialists your plan needs.']],
  processEyebrow:'HOW WE WORK',processTitle:'From the first message<br>to the last day.',
@@ -205,7 +205,7 @@ tr:{
  // İçerik güncellemesiyle eklenen bölümler
  destinations:'Destinasyonlar',
  statsLabel:'Rakamlarla VALTENOR',stats:['ülke','özel yolculuk','çalışma alanı','iş hizmeti'],
- featuredEyebrow:'ÖNE ÇIKAN YOLCULUKLAR',featuredTitle:'Başlamak için<br>üç rota.',featuredLead:'İki kıtalı bir şehir, Kyoto’nun sessizliği ve Büyük Göç mevsiminde Masai Mara.',featuredLink:'11 yolculuğun tümü',
+ customKind:'Talep üzerine',customEyebrow:'Özel rota',customTitle:'Size özel bir yolculuk',customText:'Başka bir ülke, başka tarihler ya da farklı bir tempo: özel rotayı size göre tasarlıyoruz.',featuredEyebrow:'ÖNE ÇIKAN YOLCULUKLAR',featuredTitle:'Başlamak için<br>üç rota.',featuredLead:'İki kıtalı bir şehir, Kyoto’nun sessizliği ve Büyük Göç mevsiminde Masai Mara.',featuredLink:'11 yolculuğun tümü',
  whyEyebrow:'NEDEN VALTENOR',whyTitle:'Sakin, titiz<br>ve özel.',
  why:[['Türkiye’de tek ortak','Seyahat, iş, inşaat ve lojistik konularında tek bir İstanbul şirketi ve tek muhatap.'],['Her şey size özel','Grup turu ya da ortak proje yok: her plan yalnızca sizin için hazırlanır.'],['Yazılı koşullar','Tarihler, kapsam ve fiyat, hiçbir şey başlamadan sözleşmeyle belirlenir.'],['Gizlilik','Bilgileriniz yalnızca planınızın gerektirdiği otellere, rehberlere ve uzmanlara iletilir.']],
  processEyebrow:'NASIL ÇALIŞIRIZ',processTitle:'İlk mesajdan<br>son güne.',

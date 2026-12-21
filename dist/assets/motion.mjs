@@ -20,7 +20,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   for(const e of entries)if(e.isIntersecting){io.unobserve(e.target);e.target.classList.remove('reveal-pending');settle(e.target)}
  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
  const hide=(el,i=0)=>{
-  if(el.getBoundingClientRect().top<=fold||el.parentElement.closest('.reveal-pending'))return;
+  // Cards parked to the side in a horizontal scroller (the featured journeys on phones) are left visible.
+  const r=el.getBoundingClientRect();
+  if(r.top<=fold||r.left>=innerWidth||el.parentElement.closest('.reveal-pending'))return;
   el.style.setProperty('--i',Math.min(i,7));
   el.classList.add('reveal','reveal-pending');
   io.observe(el);
