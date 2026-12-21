@@ -133,3 +133,7 @@ footer a:hover{text-decoration:none}
  .place-choice:hover img{transform:translateY(-2px)}
 }
 @media (hover:hover) and (pointer:fine){.sector-tile:focus-visible,.showcase-card:focus-visible{outline-color:var(--glow)}}
+/* Language switcher: sits after the main nav in every header. */
+header nav{margin-left:auto}.lang-switch{display:flex;align-items:center;gap:2px;padding-left:14px;border-left:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.09em;line-height:1}.lang-switch a{color:var(--dim);text-decoration:none;padding:6px 7px;border-radius:999px;transition:color .2s,background-color .2s}.lang-switch a:hover{color:var(--fg);background:#ffffff14}.lang-switch a[aria-current]{color:#151a19;background:var(--accent,#dfe9bb)}
+@media(max-width:700px){.lang-switch{flex-direction:column;gap:1px;padding-left:7px;font-size:9.5px;letter-spacing:.06em}.lang-switch a{padding:3px 5px}}
+@media(max-width:380px){header nav{column-gap:.6rem}.lang-switch{padding-left:5px}.lang-switch a{padding:3px 4px}}

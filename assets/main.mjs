@@ -1,4 +1,7 @@
-import {tours,price,n2,duration} from './data.mjs';
+// Text and the localized tour list are embedded in each page (#i18n, #tours-data) by render.mjs.
+const T=JSON.parse(document.getElementById('i18n')?.textContent||'{}'), lang=document.documentElement.lang||'ru';
+const tours=JSON.parse(document.getElementById('tours-data')?.textContent||'[]');
+const n2=n=>String(n).padStart(2,'0');
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'), canHover=matchMedia('(hover:hover) and (pointer:fine)');
 document.documentElement.classList.add('js');
@@ -8,7 +11,7 @@ if(hero){
  const images=$$('.backdrops img'),track=$('.film-track'),buttons=$$('.filmcard'),progress=$('.progress span');
  let index=0, active=0,pending=0,inflight=false,playing=!reduced.matches,last=0,elapsed=0,seen=true,hover=false,touch=null,previews=new Map();
  const play=$('#play');
- function setPlay(){play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Пауза автопрокрутки':'Включить автопрокрутку')}
+ function setPlay(){play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?T.pause:T.play)}
  setPlay();
  reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;setPlay()}});
  function preload(i){
@@ -35,7 +38,7 @@ if(hero){
    [...buttons.slice(next),...buttons.slice(0,next)].forEach(b=>track.append(b));track.scrollLeft=0;
    buttons.forEach((b,i)=>{const rect=b.getBoundingClientRect();b.setAttribute('aria-pressed',String(i===next));b.dataset.current=i===next;fx(b,[{transform:'translateX('+(initial[i].x-rect.x)+'px)'},{transform:'translateX(0)'}],{duration:680,easing:'cubic-bezier(.2,.7,.2,1)'})});
    $('#hero-title').replaceChildren(...t.title.split(' ').flatMap((s,j)=>{const a=document.createElement('span');a.className='word';a.style.setProperty('--j',j);const b=document.createElement('b');b.textContent=s;a.append(b);return j?[document.createTextNode(' '),a]:[a]}));
-   $('#hero-kicker').textContent=t.country+' / '+t.place.toUpperCase();$('#hero-desc').textContent=t.intro;$('#coords').textContent=t.coords;
+   $('#hero-kicker').textContent=t.country+' / '+t.place.toLocaleUpperCase(lang);$('#hero-desc').textContent=t.intro;$('#coords').textContent=t.coords;
    for(const e of [$('#hero-kicker'),$('#hero-desc'),$('#explore')]){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
    hero.style.setProperty('--accent',t.color);$('#count').textContent=n2(next+1)+' / '+n2(tours.length);
    index=next;elapsed=0;preload((index+1)%tours.length);
@@ -56,9 +59,9 @@ if(hero){
  function tick(now){if(last&&playing&&!document.hidden&&seen&&!hover&&!dialog.open&&!inflight){elapsed+=Math.min(60,now-last);if(elapsed>=10500){elapsed=0;slide(1)}progress.style.transform='scaleX('+elapsed/10500+')'}last=now;requestAnimationFrame(tick)}
  requestAnimationFrame(tick);setTimeout(()=>preload(1),750);
  let opener;function openExplore(){const t=tours[index];opener=document.activeElement;$('#dialog-img').src='/assets/'+t.id+'.webp';$('#dialog-tag').textContent=t.country+' / '+t.tag;$('#dialog-title').textContent=t.place;$('#dialog-desc').textContent=t.intro;
- const meta=[['Маршрут',duration(t.days)],['Лучший сезон',t.season],['Размер группы',t.group+' человек'],['Стоимость',t.price?'от '+price(t.price)+' (ориентир)':'По запросу']];
+ const meta=[[T.mRoute,t.duration],[T.mSeason,t.season],[T.mGroup,t.group],[T.mPrice,t.price]];
  $('#dialog-meta').replaceChildren(...meta.map(([label,v])=>{const div=document.createElement('div');const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=v;div.append(dt,dd);return div}));
- $('#dialog-link').href='/'+t.id+'/';$('#dialog-request').href='/'+t.id+'/#request';dialog.showModal();}
+ $('#dialog-link').href=t.url;$('#dialog-request').href=t.url+'#request';dialog.showModal();}
  $('#explore').onclick=openExplore;$('.close',dialog).onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
@@ -67,8 +70,8 @@ const search=$('#search');if(search){
  const date=search.elements.date, form=$('#inquiry'), status=$('#filter-description');
  const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);date.min=local;
  search.addEventListener('submit',e=>{e.preventDefault();const picked=search.elements.where.value,type=search.elements.type.value;let n=0;
- for(const c of $$('.world-card')){const t=tours.find(t=>t.id===c.dataset.world);c.hidden=!!((picked&&t.id!==picked)||(type&&t.tag!==type));if(!c.hidden)n++}
- status.textContent=n?'Подходящих программ: '+n+'. '+(date.value?'Наличие на выбранные даты нужно подтвердить. ':'')+'Размер группы уточняется у организатора.':'Совпадений нет. Попробуйте другой формат или направление.';
+ for(const c of $$('.world-card')){const t=tours.find(t=>t.id===c.dataset.world);c.hidden=!!((picked&&t.id!==picked)||(type&&t.kind!==type));if(!c.hidden)n++}
+ status.textContent=n?T.matches.replace('{n}',n)+(date.value?T.datesNote:'')+T.groupNote:T.noMatches;
  form.elements.travelers.value=search.elements.people.value;form.elements.start.value=date.value;
  if(picked){form.elements.direction.value=tours.find(t=>t.id===picked).place;form.elements.direction.dispatchEvent(new Event('change',{bubbles:true}));}
  $('#atlas').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
@@ -77,9 +80,9 @@ const search=$('#search');if(search){
 const form=$('#inquiry');if(form){
  const result=$('#inquiry-result'), status=$('#contact-status'), output=$('#inquiry-text');
  form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);
- output.value=['Запрос на путешествие VALTENOR','Направление: '+f.get('direction'),f.get('start')?'Дата начала: '+f.get('start'):'Даты: обсуждаются','Путешественников: '+f.get('travelers'),f.get('notes')?'Пожелания: '+f.get('notes'):''].filter(Boolean).join('\n');result.hidden=false;status.textContent='Запрос готов. Ничего не было отправлено.';output.focus();});
- $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent='Запрос скопирован.'}catch{output.select();status.textContent='Текст выделен. Скопируйте его вручную.'}};
- $('#download').onclick=()=>{const link=document.createElement('a'); const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));link.href=url;link.download='valtenor-request.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
+ output.value=[T.tripRequest,T.rDirection+f.get('direction'),f.get('start')?T.rStart+f.get('start'):T.rDates,T.rTravelers+f.get('travelers'),f.get('notes')?T.rWishes+f.get('notes'):''].filter(Boolean).join('\n');result.hidden=false;status.textContent=T.requestReady;output.focus();});
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent=T.requestCopied}catch{output.select();status.textContent=T.selectedManual}};
+ $('#download').onclick=()=>{const link=document.createElement('a'); const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));link.href=url;link.download=T.fileName;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
 }
 if(!reduced.matches&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('reveal-pending');io.unobserve(e.target)}},{threshold:.12});

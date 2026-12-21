@@ -1,5 +1,6 @@
 // Style the picker while retaining the native select as the form's data source.
 let closeCurrent,serial=0;
+const lang=document.documentElement.lang||'ru', chooseText=JSON.parse(document.getElementById('i18n')?.textContent||'{}').choose||'—';
 for(const select of document.querySelectorAll('select:not([multiple])')) {
  if(select.size>1) continue;
  const id='choice-'+ ++serial;
@@ -27,7 +28,7 @@ for(const select of document.querySelectorAll('select:not([multiple])')) {
  const option=i=>select.options[i];
  const available=()=>Array.from(select.options).flatMap((o,i)=>!o.hidden&&!o.disabled&&!o.closest('optgroup')?.disabled?[i]:[]);
  function sync(){
-  value.textContent=select.selectedOptions[0]?.textContent?.trim()||'Выберите';
+  value.textContent=select.selectedOptions[0]?.textContent?.trim()||chooseText;
   control.tabIndex=select.disabled?-1:0;
   control.setAttribute('aria-disabled',String(select.disabled));
  }
@@ -112,8 +113,8 @@ for(const select of document.querySelectorAll('select:not([multiple])')) {
    if(list.hidden)open();
    const now=performance.now();
    prefix=now-lastKey>650?key:prefix+key;lastKey=now;
-   const term=prefix.toLocaleLowerCase('ru');
-   const match=opts.find(j=>option(j).label.trim().toLocaleLowerCase('ru').startsWith(term));
+   const term=prefix.toLocaleLowerCase(lang);
+   const match=opts.find(j=>option(j).label.trim().toLocaleLowerCase(lang).startsWith(term));
    if(match!==undefined){e.preventDefault();highlight(match)}
   }
  });
