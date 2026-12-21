@@ -1,0 +1,636 @@
+{
+ "site": "valtenor-turizm.github.io",
+ "mark": "<svg class=brand-mark viewBox=\"0 0 48 48\" width=40 height=40 aria-hidden=true focusable=false><path class=bm-ring fill=none stroke=\"#e9eed8\" stroke-opacity=\".62\" d=\"M28.05 4.93A19.5 19.5 0 1 1 19.95 4.93\" pathLength=100></path><path class=bm-ticks fill=none stroke=\"#e9eed8\" stroke-opacity=\".5\" d=\"M24 41.2v4.4M3.2 24h3.4M41.4 24h3.4\" pathLength=100></path><path class=bm-v fill=\"#eef1e2\" stroke=\"#eef1e2\" stroke-width=\".35\" d=\"M14.2 14H15.3L23.17 31.18L32 14H35.2L24.1 35.6Z\" pathLength=100></path><path class=bm-serif fill=none stroke=\"#eef1e2\" stroke-width=\".9\" d=\"M12 14h5.4M31 14h5.4\" pathLength=100></path><g class=bm-star-turn><path class=bm-star fill=\"#dfe9bb\" d=\"M24 .4 24.8 3.7 26.8 4.5 24.8 5.3 24 8.6 23.2 5.3 21.2 4.5 23.2 3.7Z\"></path></g></svg>",
+ "covers": [
+  {
+   "file": "og/en-travel.jpg",
+   "lang": "en",
+   "photo": "dolomites.webp",
+   "kicker": "ROUTES BY REGION",
+   "title": "Travel atlas",
+   "lead": "Private journeys with five-star hotels, a personal guide and transfers. Each route page shows every day, the season and the effort level.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/en-dolomites.jpg",
+   "lang": "en",
+   "photo": "dolomites.webp",
+   "kicker": "ITALY / 46° 41′ N / 12° 05′ E",
+   "title": "Dolomites",
+   "lead": "Quiet alpine lakes, limestone peaks and trails that make you want to slow down.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/en-cappadocia.jpg",
+   "lang": "en",
+   "photo": "cappadocia.webp",
+   "kicker": "TÜRKİYE / 38° 38′ N / 34° 50′ E",
+   "title": "Cappadocia",
+   "lead": "Dawn over the valley, homes carved into tuff and wine on a terrace among pink rocks.",
+   "accent": "#ffce9a"
+  },
+  {
+   "file": "og/en-iceland.jpg",
+   "lang": "en",
+   "photo": "iceland.webp",
+   "kicker": "ICELAND / 63° 24′ N / 19° 02′ W",
+   "title": "South Coast",
+   "lead": "Black beaches, the rhythm of the Atlantic and quiet roads between glaciers and lava fields.",
+   "accent": "#bbdfed"
+  },
+  {
+   "file": "og/en-kyoto.jpg",
+   "lang": "en",
+   "photo": "kyoto.webp",
+   "kicker": "JAPAN / 35° 01′ N / 135° 46′ E",
+   "title": "Kyoto and around",
+   "lead": "Morning gardens, tea quarters and a few days to see the city without rushing.",
+   "accent": "#f8c9ad"
+  },
+  {
+   "file": "og/en-oman.jpg",
+   "lang": "en",
+   "photo": "oman.webp",
+   "kicker": "OMAN / 23° 05′ N / 57° 41′ E",
+   "title": "Jebel Akhdar",
+   "lead": "Mountain plateaus above canyons, date-palm oases and caravan trails in warm light.",
+   "accent": "#f6cdb3"
+  },
+  {
+   "file": "og/en-istanbul.jpg",
+   "lang": "en",
+   "photo": "istanbul.webp",
+   "kicker": "TÜRKİYE / 41° 01′ N / 29° 01′ E",
+   "title": "Istanbul and the Bosphorus",
+   "lead": "Bosphorus ferries, historic courtyards and neighbourhoods on two shores.",
+   "accent": "#ead2ac"
+  },
+  {
+   "file": "og/en-georgia.jpg",
+   "lang": "en",
+   "photo": "georgia.webp",
+   "kicker": "GEORGIA / 42° 40′ N / 44° 35′ E",
+   "title": "Tbilisi and Kazbegi",
+   "lead": "Old Tbilisi streets, Greater Caucasus gorges and sunrise over Stepantsminda.",
+   "accent": "#d4e1c0"
+  },
+  {
+   "file": "og/en-morocco.jpg",
+   "lang": "en",
+   "photo": "morocco.webp",
+   "kicker": "MOROCCO / 31° 08′ N / 03° 59′ W",
+   "title": "Marrakech and Erg Chebbi",
+   "lead": "From the souks of Marrakech to the stone valleys of the Atlas and the tall dunes near Merzouga.",
+   "accent": "#fec48e"
+  },
+  {
+   "file": "og/en-norway.jpg",
+   "lang": "en",
+   "photo": "norway.webp",
+   "kicker": "NORWAY / 67° 56′ N / 13° 05′ E",
+   "title": "Lofoten Islands",
+   "lead": "Red fishing cabins, open shores and mountains dropping straight into the fjord.",
+   "accent": "#abdeef"
+  },
+  {
+   "file": "og/en-kenya.jpg",
+   "lang": "en",
+   "photo": "kenya.webp",
+   "kicker": "KENYA / 01° 24′ S / 35° 02′ E",
+   "title": "Maasai Mara",
+   "lead": "Wide open savannah and early drives to watch wildlife.",
+   "accent": "#e7c990"
+  },
+  {
+   "file": "og/en-uzbekistan.jpg",
+   "lang": "en",
+   "photo": "uzbekistan.webp",
+   "kicker": "UZBEKISTAN / 39° 39′ N / 66° 58′ E",
+   "title": "Samarkand and Bukhara",
+   "lead": "The tilework of the Registan, the courtyards of Bukhara and the road between Silk Road cities.",
+   "accent": "#a9ddd4"
+  },
+  {
+   "file": "og/en-home.jpg",
+   "lang": "en",
+   "photo": "istanbul.webp",
+   "kicker": "ISTANBUL · TÜRKİYE",
+   "title": "Your projects.\nYour routes.",
+   "lead": "Istanbul as your starting point: plan a trip, a market entry, a construction project or an international shipment.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/en-business.jpg",
+   "lang": "en",
+   "photo": "business.webp",
+   "kicker": "Business consulting",
+   "title": "Entering a new market",
+   "lead": "For entrepreneurs assessing a launch, expansion or local presence in Türkiye.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/en-business-market-entry.jpg",
+   "lang": "en",
+   "photo": "market-entry.webp",
+   "kicker": "Business consulting",
+   "title": "Market entry assessment",
+   "lead": "Work out who needs your product in Türkiye, how to sell it and what to check before investing.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/en-business-company-setup.jpg",
+   "lang": "en",
+   "photo": "company-setup.webp",
+   "kicker": "Business consulting",
+   "title": "Company launch preparation",
+   "lead": "Gather the facts on structure, operations and documents before you approach a lawyer and an accountant.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/en-business-partner-search.jpg",
+   "lang": "en",
+   "photo": "business.webp",
+   "kicker": "Business consulting",
+   "title": "Negotiation preparation",
+   "lead": "Structure your search for a distributor, supplier or local partner and prepare questions for the first meeting.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/en-development.jpg",
+   "lang": "en",
+   "photo": "development.webp",
+   "kicker": "Project development",
+   "title": "From plot to concept",
+   "lead": "Site selection, concept work and preparing baseline data for residential, commercial and hospitality projects.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/en-development-site-feasibility.jpg",
+   "lang": "en",
+   "photo": "site-feasibility.webp",
+   "kicker": "Project development",
+   "title": "Preliminary site assessment",
+   "lead": "Bring together site parameters and constraints that may affect the project’s use, size and budget.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/en-development-project-concept.jpg",
+   "lang": "en",
+   "photo": "development.webp",
+   "kicker": "Project development",
+   "title": "Concept and use scenarios",
+   "lead": "Compare residential, commercial or hospitality options by function, phasing and the needs of future users.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/en-development-delivery-plan.jpg",
+   "lang": "en",
+   "photo": "delivery-plan.webp",
+   "kicker": "Project development",
+   "title": "Preparing a project for delivery",
+   "lead": "Turn the concept, budget assumptions and decision dates into a clear action plan before work starts.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/en-construction.jpg",
+   "lang": "en",
+   "photo": "construction.webp",
+   "kicker": "Construction consulting",
+   "title": "Control from estimate to handover",
+   "lead": "Tender preparation, estimate review and planning quality control on the construction site.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/en-construction-cost-review.jpg",
+   "lang": "en",
+   "photo": "construction.webp",
+   "kicker": "Construction consulting",
+   "title": "Estimate and quantity review",
+   "lead": "Check that bids describe a comparable scope of work and that disputed items are visible before the contract is signed.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/en-construction-tender.jpg",
+   "lang": "en",
+   "photo": "tender.webp",
+   "kicker": "Construction consulting",
+   "title": "Construction tender preparation",
+   "lead": "Set the same conditions for all bidders so you compare scope, schedule and acceptance method, not just the total.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/en-construction-site-control.jpg",
+   "lang": "en",
+   "photo": "site-control.webp",
+   "kicker": "Construction consulting",
+   "title": "On-site quality control",
+   "lead": "Plan what to check and when, how to record issues and who closes non-conformities.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/en-logistics.jpg",
+   "lang": "en",
+   "photo": "logistics.webp",
+   "kicker": "Logistics and freight",
+   "title": "From warehouse to door",
+   "lead": "Planning international shipments: comparing transport modes, checking documents and agreeing handover terms.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/en-logistics-freight-options.jpg",
+   "lang": "en",
+   "photo": "logistics.webp",
+   "kicker": "Logistics and freight",
+   "title": "Freight route selection",
+   "lead": "Compare routes and transport modes by time, cost and cargo restrictions.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/en-logistics-freight-documents.jpg",
+   "lang": "en",
+   "photo": "freight-documents.webp",
+   "kicker": "Logistics and freight",
+   "title": "Shipping document preparation",
+   "lead": "Check that descriptions, roles and cargo data match before passing documents to the carrier or broker.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/en-logistics-pickup-delivery.jpg",
+   "lang": "en",
+   "photo": "pickup-delivery.webp",
+   "kicker": "Logistics and freight",
+   "title": "Cargo pickup and delivery",
+   "lead": "Agree loading windows, handover points and proof of receipt to avoid lost days on the first and last mile.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/en-medical.jpg",
+   "lang": "en",
+   "photo": "medical.webp",
+   "kicker": "Medical coordination",
+   "title": "Navigating a treatment trip",
+   "lead": "An information section for preparing a visit abroad: requesting documents, choosing a clinic profile and planning the trip.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/en-medical-clinic-selection.jpg",
+   "lang": "en",
+   "photo": "clinic-selection.webp",
+   "kicker": "Medical coordination",
+   "title": "Choosing a clinic profile",
+   "lead": "Prepare questions for a medical provider to compare consultation terms, language and how to apply.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/en-medical-consultation-prep.jpg",
+   "lang": "en",
+   "photo": "medical.webp",
+   "kicker": "Medical coordination",
+   "title": "Preparing to contact a clinic",
+   "lead": "Find out which documents the clinic needs in advance, in which language and through which secure channel.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/en-medical-visit-planning.jpg",
+   "lang": "en",
+   "photo": "visit-planning.webp",
+   "kicker": "Medical coordination",
+   "title": "Planning the trip for a visit",
+   "lead": "Bring the appointment date, travel, accommodation and any companion support into one plan.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/en-about.jpg",
+   "lang": "en",
+   "photo": "istanbul.webp",
+   "kicker": "ABOUT US",
+   "title": "VALTENOR in Istanbul",
+   "lead": "Six separate areas of work and one catalogue of services and routes.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/en-contact.jpg",
+   "lang": "en",
+   "photo": "istanbul.webp",
+   "kicker": "CONTACT",
+   "title": "Start a conversation",
+   "lead": "Choose an area and briefly describe the task.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/tr-travel.jpg",
+   "lang": "tr",
+   "photo": "dolomites.webp",
+   "kicker": "BÖLGELERE GÖRE ROTALAR",
+   "title": "Seyahat atlası",
+   "lead": "5 yıldızlı oteller, kişisel rehber ve transferlerle özel yolculuklar. Her rota sayfasında gün gün program, mevsim ve zorluk derecesi yer alır.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/tr-dolomites.jpg",
+   "lang": "tr",
+   "photo": "dolomites.webp",
+   "kicker": "İTALYA / 46° 41′ N / 12° 05′ E",
+   "title": "Dolomitler",
+   "lead": "Sakin Alp gölleri, kireçtaşı zirveler ve insanı yavaşlamaya davet eden patikalar.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/tr-cappadocia.jpg",
+   "lang": "tr",
+   "photo": "cappadocia.webp",
+   "kicker": "TÜRKİYE / 38° 38′ N / 34° 50′ E",
+   "title": "Kapadokya",
+   "lead": "Vadinin üzerinde gün doğumu, tüfe oyulmuş evler ve pembe kayalar arasında bir terasta şarap.",
+   "accent": "#ffce9a"
+  },
+  {
+   "file": "og/tr-iceland.jpg",
+   "lang": "tr",
+   "photo": "iceland.webp",
+   "kicker": "İZLANDA / 63° 24′ N / 19° 02′ W",
+   "title": "Güney sahili",
+   "lead": "Siyah kumsallar, Atlantik’in ritmi ve buzullarla lav alanları arasında sessiz yollar.",
+   "accent": "#bbdfed"
+  },
+  {
+   "file": "og/tr-kyoto.jpg",
+   "lang": "tr",
+   "photo": "kyoto.webp",
+   "kicker": "JAPONYA / 35° 01′ N / 135° 46′ E",
+   "title": "Kyoto ve çevresi",
+   "lead": "Sabah bahçeleri, çay mahalleri ve şehri acele etmeden görmek için birkaç gün.",
+   "accent": "#f8c9ad"
+  },
+  {
+   "file": "og/tr-oman.jpg",
+   "lang": "tr",
+   "photo": "oman.webp",
+   "kicker": "UMMAN / 23° 05′ N / 57° 41′ E",
+   "title": "Cebel Ahdar",
+   "lead": "Kanyonların üzerindeki dağ platoları, hurma vahaları ve sıcak ışıkta kervan yolları.",
+   "accent": "#f6cdb3"
+  },
+  {
+   "file": "og/tr-istanbul.jpg",
+   "lang": "tr",
+   "photo": "istanbul.webp",
+   "kicker": "TÜRKİYE / 41° 01′ N / 29° 01′ E",
+   "title": "İstanbul ve Boğaz",
+   "lead": "Boğaz vapurları, tarihi avlular ve iki yakadaki semtler.",
+   "accent": "#ead2ac"
+  },
+  {
+   "file": "og/tr-georgia.jpg",
+   "lang": "tr",
+   "photo": "georgia.webp",
+   "kicker": "GÜRCİSTAN / 42° 40′ N / 44° 35′ E",
+   "title": "Tiflis ve Kazbegi",
+   "lead": "Tiflis’in eski sokakları, Büyük Kafkasya’nın boğazları ve Stepantsminda üzerinde gün doğumu.",
+   "accent": "#d4e1c0"
+  },
+  {
+   "file": "og/tr-morocco.jpg",
+   "lang": "tr",
+   "photo": "morocco.webp",
+   "kicker": "FAS / 31° 08′ N / 03° 59′ W",
+   "title": "Marakeş ve Erg Şebbi",
+   "lead": "Marakeş çarşılarından Atlas’ın taş vadilerine ve Merzuga yakınındaki yüksek kum tepelerine.",
+   "accent": "#fec48e"
+  },
+  {
+   "file": "og/tr-norway.jpg",
+   "lang": "tr",
+   "photo": "norway.webp",
+   "kicker": "NORVEÇ / 67° 56′ N / 13° 05′ E",
+   "title": "Lofoten Adaları",
+   "lead": "Kırmızı balıkçı evleri, açık kıyılar ve doğrudan fiyorda inen dağlar.",
+   "accent": "#abdeef"
+  },
+  {
+   "file": "og/tr-kenya.jpg",
+   "lang": "tr",
+   "photo": "kenya.webp",
+   "kicker": "KENYA / 01° 24′ S / 35° 02′ E",
+   "title": "Masai Mara",
+   "lead": "Savananın geniş açıklıkları ve yaban hayatını izlemek için erken çıkışlar.",
+   "accent": "#e7c990"
+  },
+  {
+   "file": "og/tr-uzbekistan.jpg",
+   "lang": "tr",
+   "photo": "uzbekistan.webp",
+   "kicker": "ÖZBEKİSTAN / 39° 39′ N / 66° 58′ E",
+   "title": "Semerkant ve Buhara",
+   "lead": "Registan’ın çinileri, Buhara’nın avluları ve İpek Yolu şehirleri arasındaki yol.",
+   "accent": "#a9ddd4"
+  },
+  {
+   "file": "og/tr-home.jpg",
+   "lang": "tr",
+   "photo": "istanbul.webp",
+   "kicker": "İSTANBUL · TÜRKİYE",
+   "title": "Projeleriniz.\nRotalarınız.",
+   "lead": "Başlangıç noktası İstanbul: bir seyahati, yeni bir pazara girişi, bir inşaatı ya da uluslararası bir sevkiyatı planlayın.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/tr-business.jpg",
+   "lang": "tr",
+   "photo": "business.webp",
+   "kicker": "İş danışmanlığı",
+   "title": "Yeni bir pazara giriş",
+   "lead": "Türkiye’de şirket kurmayı, büyümeyi ya da yerel varlık oluşturmayı değerlendiren girişimciler için.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/tr-business-market-entry.jpg",
+   "lang": "tr",
+   "photo": "market-entry.webp",
+   "kicker": "İş danışmanlığı",
+   "title": "Pazara giriş değerlendirmesi",
+   "lead": "Ürününüzün Türkiye’de kime gerektiğini, nasıl satılacağını ve yatırımdan önce nelerin kontrol edilmesi gerektiğini netleştirin.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/tr-business-company-setup.jpg",
+   "lang": "tr",
+   "photo": "company-setup.webp",
+   "kicker": "İş danışmanlığı",
+   "title": "Şirket kuruluşuna hazırlık",
+   "lead": "Avukata ve muhasebeciye gitmeden önce yapı, faaliyetler ve belgelerle ilgili temel bilgileri toplayın.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/tr-business-partner-search.jpg",
+   "lang": "tr",
+   "photo": "business.webp",
+   "kicker": "İş danışmanlığı",
+   "title": "Görüşmelere hazırlık",
+   "lead": "Distribütör, tedarikçi ya da yerel ortak arayışınızı yapılandırın ve ilk toplantı için sorularınızı hazırlayın.",
+   "accent": "#d8c9a5"
+  },
+  {
+   "file": "og/tr-development.jpg",
+   "lang": "tr",
+   "photo": "development.webp",
+   "kicker": "Proje geliştirme",
+   "title": "Arsadan konsepte",
+   "lead": "Konut, ticari ve otel projeleri için arsa seçimi, konsept çalışması ve temel verilerin hazırlanması.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/tr-development-site-feasibility.jpg",
+   "lang": "tr",
+   "photo": "site-feasibility.webp",
+   "kicker": "Proje geliştirme",
+   "title": "Arsa ön değerlendirmesi",
+   "lead": "Projenin kullanımını, büyüklüğünü ve bütçesini etkileyebilecek arsa parametrelerini ve kısıtlamaları bir araya getirin.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/tr-development-project-concept.jpg",
+   "lang": "tr",
+   "photo": "development.webp",
+   "kicker": "Proje geliştirme",
+   "title": "Konsept ve kullanım senaryoları",
+   "lead": "Konut, ticari ya da otel seçeneklerini işlev, etaplama ve gelecekteki kullanıcıların ihtiyaçlarına göre karşılaştırın.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/tr-development-delivery-plan.jpg",
+   "lang": "tr",
+   "photo": "delivery-plan.webp",
+   "kicker": "Proje geliştirme",
+   "title": "Projeyi uygulamaya hazırlama",
+   "lead": "Konsepti, bütçe varsayımlarını ve karar tarihlerini, işe başlamadan önce anlaşılır bir eylem planında toplayın.",
+   "accent": "#e6c3a2"
+  },
+  {
+   "file": "og/tr-construction.jpg",
+   "lang": "tr",
+   "photo": "construction.webp",
+   "kicker": "İnşaat danışmanlığı",
+   "title": "Keşiften teslime kontrol",
+   "lead": "İhale hazırlığı, keşif incelemesi ve şantiyede kalite kontrolünün planlanması.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/tr-construction-cost-review.jpg",
+   "lang": "tr",
+   "photo": "construction.webp",
+   "kicker": "İnşaat danışmanlığı",
+   "title": "Keşif ve metraj incelemesi",
+   "lead": "Tekliflerin karşılaştırılabilir bir iş kapsamını tanımladığından ve tartışmalı kalemlerin sözleşmeden önce görünür olduğundan emin olun.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/tr-construction-tender.jpg",
+   "lang": "tr",
+   "photo": "tender.webp",
+   "kicker": "İnşaat danışmanlığı",
+   "title": "İnşaat ihalesi hazırlığı",
+   "lead": "Tüm teklif verenlere aynı koşulları sunun; böylece yalnızca toplam tutarı değil, iş kapsamını, takvimi ve kabul yöntemini karşılaştırın.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/tr-construction-site-control.jpg",
+   "lang": "tr",
+   "photo": "site-control.webp",
+   "kicker": "İnşaat danışmanlığı",
+   "title": "Şantiyede kalite kontrol",
+   "lead": "Neyin ne zaman kontrol edileceğini, eksikliklerin nasıl kayda alınacağını ve uygunsuzlukları kimin gidereceğini planlayın.",
+   "accent": "#e7b58e"
+  },
+  {
+   "file": "og/tr-logistics.jpg",
+   "lang": "tr",
+   "photo": "logistics.webp",
+   "kicker": "Lojistik ve taşımacılık",
+   "title": "Depodan kapıya rota",
+   "lead": "Uluslararası sevkiyat planlaması: taşıma türlerinin karşılaştırılması, belgelerin kontrolü ve teslim koşulları.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/tr-logistics-freight-options.jpg",
+   "lang": "tr",
+   "photo": "logistics.webp",
+   "kicker": "Lojistik ve taşımacılık",
+   "title": "Taşıma rotası seçimi",
+   "lead": "Rotaları ve taşıma türlerini süre, maliyet ve yük kısıtlamalarına göre karşılaştırın.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/tr-logistics-freight-documents.jpg",
+   "lang": "tr",
+   "photo": "freight-documents.webp",
+   "kicker": "Lojistik ve taşımacılık",
+   "title": "Taşıma belgelerinin hazırlanması",
+   "lead": "Belgeleri taşıyıcıya ya da gümrük müşavirine vermeden önce tanımların, rollerin ve yük bilgilerinin tutarlı olduğunu kontrol edin.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/tr-logistics-pickup-delivery.jpg",
+   "lang": "tr",
+   "photo": "pickup-delivery.webp",
+   "kicker": "Lojistik ve taşımacılık",
+   "title": "Yükün alınması ve teslimi",
+   "lead": "İlk ve son kilometrede gün kaybetmemek için yükleme saatlerini, teslim noktalarını ve teslim alındı onayını kararlaştırın.",
+   "accent": "#a9d8ed"
+  },
+  {
+   "file": "og/tr-medical.jpg",
+   "lang": "tr",
+   "photo": "medical.webp",
+   "kicker": "Sağlık koordinasyonu",
+   "title": "Tedavi yolculuğunda yol gösterici",
+   "lead": "Yurt dışı ziyareti hazırlığı için bilgi bölümü: belge talebi, klinik profili seçimi ve seyahat planlaması.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/tr-medical-clinic-selection.jpg",
+   "lang": "tr",
+   "photo": "clinic-selection.webp",
+   "kicker": "Sağlık koordinasyonu",
+   "title": "Klinik profilinin seçimi",
+   "lead": "Muayene koşullarını, iletişim dilini ve başvuru yöntemini karşılaştırmak için sağlık kuruluşuna yönelik sorular hazırlayın.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/tr-medical-consultation-prep.jpg",
+   "lang": "tr",
+   "photo": "medical.webp",
+   "kicker": "Sağlık koordinasyonu",
+   "title": "Kliniğe başvuruya hazırlık",
+   "lead": "Kliniğin hangi belgeleri önceden istediğini, hangi dilde ve hangi güvenli kanaldan kabul ettiğini netleştirin.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/tr-medical-visit-planning.jpg",
+   "lang": "tr",
+   "photo": "visit-planning.webp",
+   "kicker": "Sağlık koordinasyonu",
+   "title": "Ziyaret için seyahat planlaması",
+   "lead": "Randevu tarihini, yolculuğu, konaklamayı ve olası refakati tek bir planda toplayın.",
+   "accent": "#bedece"
+  },
+  {
+   "file": "og/tr-about.jpg",
+   "lang": "tr",
+   "photo": "istanbul.webp",
+   "kicker": "HAKKIMIZDA",
+   "title": "İstanbul’da VALTENOR",
+   "lead": "Altı ayrı çalışma alanı ile tek bir hizmet ve rota kataloğu.",
+   "accent": "#dfe9bb"
+  },
+  {
+   "file": "og/tr-contact.jpg",
+   "lang": "tr",
+   "photo": "istanbul.webp",
+   "kicker": "İLETİŞİM",
+   "title": "Konuşmaya başlayalım",
+   "lead": "Bir alan seçin ve işi kısaca anlatın.",
+   "accent": "#dfe9bb"
+  }
+ ]
+}

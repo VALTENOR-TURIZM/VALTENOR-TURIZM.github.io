@@ -59,8 +59,13 @@ for name,s in parsed.items():
  base=name[len(prefix(L)):] or '/'
  base=base if base.endswith('/') else base+'/'
  want=[(l,prefix(l)+base) for l in LANGS]
- assert s.switch==want,(name,s.switch,want)
+ assert s.switch==want*2,(name,s.switch,want)  # header and the phone menu sheet each carry one switcher
  text=pages[name].read_text(encoding='utf-8')
+ # Link previews: a branded 1200x630 JPEG cover per page (drawn by tools/og.py), named for this language and page.
+ og=re.search(r'<meta property="og:image" content="([^"]+)">',text).group(1)
+ assert og.startswith(SITE+'/assets/og/'+L+'-') and og.endswith('.jpg'),(name,og)
+ assert (dist/og[len(SITE+'/'):]).is_file(),('missing cover, run python tools/og.py',name,og)
+ assert 'twitter:image' in text and 'apple-touch-icon' in text,name
  assert not re.search('[А-Яа-яЁё]',text),('Russian text on',name,re.search('.{40}[А-Яа-яЁё].{40}',text))
  # search engine tags
  assert s.canonical==[SITE+prefix(L)+base],(name,s.canonical)
