@@ -105,3 +105,31 @@ a.brand:hover .bm-ring{stroke-opacity:.95;transition:stroke-opacity .4s}
 #loader .brand-mark{width:76px;height:76px;color:#eef1e2}
 footer .brand .brand-mark{width:34px;height:34px}
 @media(max-width:700px){.brand .brand-mark,header .brand .brand-mark{width:30px;height:30px}.brand .wordmark{font-size:13px;letter-spacing:.24em}.brand .wordmark small{font-size:6px;margin-top:5px;letter-spacing:.42em}}
+/* Unified hover, modelled on the service cards: lift, accent ring and soft glow on photo cards; lift and glow on buttons; drawn underline on text links */
+.sector-tile,.showcase-card,.map-box{outline:1px solid transparent;outline-offset:-1px}
+.sector-tile{--glow:var(--tone)}.showcase-card{--glow:#c7d9b1}.map-box{--glow:var(--accent)}
+.sector-tile,.showcase-card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,outline-color .35s}
+.map-box{transition:box-shadow .45s,outline-color .35s}
+.pill,.secondary,.round{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .25s,color .25s,border-color .25s}
+.place-choice img{transition:opacity .15s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+nav a,footer a,.back,.hero-bottom a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .25s}
+footer a:hover{text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.place-view:not(.instant) .place-photo{transition:opacity 250ms cubic-bezier(.23,1,.32,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}}
+@media (hover:hover) and (pointer:fine){
+ .sector-tile:hover,.showcase-card:hover,.map-box:hover{outline-color:var(--glow);box-shadow:0 26px 56px -28px var(--glow)}
+ .filmcard:hover{border-color:var(--accent);box-shadow:0 18px 40px -18px var(--accent)}
+ .pill:hover{box-shadow:0 14px 34px -14px var(--accent)}
+ .secondary:hover{border-color:var(--accent);box-shadow:0 14px 30px -16px var(--accent)}
+ .round:hover{border-color:var(--accent);box-shadow:0 10px 24px -12px var(--accent)}
+ .place-choice:hover img{box-shadow:0 10px 22px -10px var(--accent)}
+ nav a:hover,footer a:hover,.back:hover,.hero-bottom a:hover{background-size:100% 1px}
+ .hero-quiet:hover{text-decoration-color:var(--accent)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .sector-tile:hover,.showcase-card:hover{transform:translateY(-6px)}
+ .pill:hover,.secondary:hover{transform:translateY(-3px)}
+ .round:hover{transform:translateY(-2px)}
+ .place-view:hover .place-photo[aria-hidden=false]{transform:scale(1.035)}
+ .place-choice:hover img{transform:translateY(-2px)}
+}
+@media (hover:hover) and (pointer:fine){.sector-tile:focus-visible,.showcase-card:focus-visible{outline-color:var(--glow)}}
