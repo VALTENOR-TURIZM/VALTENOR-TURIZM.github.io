@@ -147,6 +147,8 @@ if(brief){
   field.hidden=!rows.length;service.disabled=!rows.length;
  }
  chooseService(params.get('service'));
+ // Answers carried over from a quick request on another page.
+ for(const k of ['time','goal']){const v=params.get(k);if(v)brief.elements[k].value=v.slice(0,1000)}
  pick.addEventListener('change',()=>chooseService(''));
  const out=document.querySelector('#brief-out'), result=document.querySelector('#brief-text'), status=document.querySelector('#brief-status');
  brief.addEventListener('submit',e=>{
@@ -159,6 +161,26 @@ if(brief){
   out.hidden=false;status.textContent=T.draftReady;result.focus();
  });
  document.querySelector('#brief-copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.value);status.textContent=T.draftCopied}catch{result.select();status.textContent=T.selectedForCopy}};
+}
+// Quick request: the hint in the text box writes out an example for the chosen area, one letter at a time.
+const composer=document.querySelector('.composer');
+if(composer){
+ const note=composer.elements.goal, examples=JSON.parse(note.dataset.examples), ids=Object.keys(examples);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let k=0,timer=0;
+ const chosen=()=>{const v=composer.elements.sector?.value;return Object.hasOwn(examples,v)?v:''};
+ const current=()=>examples[chosen()||ids[k]];
+ const write=(text,i=0)=>{
+  clearTimeout(timer);
+  if(still||note.value||document.activeElement===note){note.placeholder=text;return}
+  note.placeholder=text.slice(0,i);
+  if(i<text.length)timer=setTimeout(()=>write(text,i+1),28+Math.random()*36);
+  else if(!chosen()&&ids.length>1)timer=setTimeout(()=>{k=(k+1)%ids.length;write(current())},2600);
+ };
+ new IntersectionObserver((entries,o)=>{if(entries[0].isIntersecting){o.disconnect();write(current())}}).observe(composer);
+ composer.addEventListener('change',e=>{if(e.target.name==='sector')write(current())});
+ note.addEventListener('focus',()=>{clearTimeout(timer);note.placeholder=current()});
+ note.addEventListener('blur',()=>{if(!note.value)write(current())});
 }
 const review=document.querySelector('#review-form');
 if(review){

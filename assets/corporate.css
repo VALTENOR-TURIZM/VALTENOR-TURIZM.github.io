@@ -159,7 +159,7 @@ header nav{margin-left:auto}.lang-switch{display:flex;align-items:center;gap:2px
 /* Travel cards: portrait photo cards with the copy laid over the picture, 4 / 3 / 2 per row.
    The description opens on hover or keyboard focus; touch screens show it all the time (phones leave it out). */
 .world-grid.trip-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.world-grid.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.world-grid:is(.featured-grid,.service-grid){grid-template-columns:repeat(3,minmax(0,1fr))}
 .world-grid.trip-grid>.trip-card{grid-column:auto;display:block;position:relative;aspect-ratio:3/4;border-radius:20px;background:#151b17}
 .trip-card>a{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:clamp(14px,1.4vw,20px);color:#fff;text-decoration:none;isolation:isolate}
 .trip-card .scene-media{position:absolute;inset:0;z-index:-1;aspect-ratio:auto}
@@ -184,19 +184,73 @@ header nav{margin-left:auto}.lang-switch{display:flex;align-items:center;gap:2px
  .trip-card:hover .trip-more,.trip-card:focus-within .trip-more{grid-template-rows:1fr;opacity:1}
  .trip-card:hover .trip-go,.trip-card:focus-within .trip-go{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#111511}
 }
-@media(max-width:1099px){.world-grid.trip-grid:not(.featured-grid){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1099px){.world-grid.trip-grid:not(.featured-grid,.service-grid){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:699px){
- .world-grid.trip-grid:not(.featured-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .world-grid.featured-grid{gap:10px}
+ .world-grid.trip-grid:not(.featured-grid,.service-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .world-grid:is(.featured-grid,.service-grid){gap:10px}
  .world-grid.trip-grid>.trip-card{border-radius:16px}
  .trip-card>a{padding:12px}
- .trip-grid:not(.featured-grid) :is(.trip-more,.trip-go,.trip-index),.trip-custom p{display:none}
+ .trip-grid:not(.featured-grid,.service-grid) :is(.trip-more,.trip-go,.trip-index),.trip-custom p{display:none}
  .trip-card h3{font-size:17px}
  .trip-card .world-meta{margin-top:10px;padding-top:9px;font-size:12px;flex-direction:column;align-items:flex-start}
  .trip-kind{font-size:9.5px;padding:5px 9px}
- .world-grid.featured-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;overflow-y:hidden;padding-bottom:20px;margin-bottom:10px;scroll-snap-type:x mandatory;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scroll-padding-inline:var(--edge);scrollbar-width:none}
- .world-grid.featured-grid::-webkit-scrollbar{display:none}
- .featured-grid>.trip-card{scroll-snap-align:start}
- .featured-grid .trip-card h3{font-size:21px}
- .featured-grid .trip-card .world-meta{flex-direction:row}
+ .world-grid:is(.featured-grid,.service-grid){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;overflow-y:hidden;padding-bottom:20px;margin-bottom:10px;scroll-snap-type:x mandatory;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scroll-padding-inline:var(--edge);scrollbar-width:none}
+ .world-grid:is(.featured-grid,.service-grid)::-webkit-scrollbar{display:none}
+ :is(.featured-grid,.service-grid)>.trip-card{scroll-snap-align:start}
+ :is(.featured-grid,.service-grid) .trip-card h3{font-size:21px}
+ :is(.featured-grid,.service-grid) .trip-card .world-meta{flex-direction:row}
 }
+/* Quick request (home "next step", sector and service pages): option chips, a few words, then the contact form. */
+.action-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.action-panel p{max-width:42ch}
+.sector-process{align-items:start}
+.sector-process .brief-list{margin-top:clamp(24px,3vw,40px)}
+.composer{display:grid;gap:22px;padding:clamp(20px,2.4vw,32px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#ffffff0a,#ffffff03)}
+.composer fieldset{border:0;margin:0;padding:0;min-width:0}
+.composer legend,.compose-note>span{display:block;padding:0;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;font-size:14px;color:var(--fg)}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px;border:1px solid #ffffff2e;border-radius:99px;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.chip span::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;transform:scale(.6);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:#141a15}
+.chip input:checked+span::before{opacity:1;transform:scale(1)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.chip:hover span{border-color:#ffffff73}}
+.compose-note{display:block;color:var(--fg)}
+.compose-note textarea{display:block;width:100%;min-height:3.4em;padding:4px 0 12px;border:0;border-radius:0;border-bottom:1px solid #ffffff3d;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 1px no-repeat;font-size:clamp(18px,1rem + .45vw,22px);line-height:1.45;resize:none;field-sizing:content;outline:none;transition:background-size .5s var(--ease-out)}
+.compose-note textarea::placeholder{color:#ffffff6b}
+.compose-note textarea:focus{background-size:100% 1px}
+.compose-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.compose-foot small{max-width:32ch;font-size:13px;line-height:1.45;color:var(--dim)}
+@media(max-width:900px){.action-panel{grid-template-columns:1fr}}
+/* FAQ: a card under the heading for questions the list does not answer. */
+.faq-aside{margin-top:clamp(24px,3vw,40px);padding:22px 24px;max-width:420px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 120% at 100% 0,#ffffff0d,#ffffff00 60%)}
+.faq-aside p{margin:10px 0 16px;color:var(--dim);line-height:1.55}
+.faq-aside .secondary{display:inline-flex}
+@media(min-width:801px){.faq>div:first-child{position:sticky;top:24px;align-self:start}}
+/* Neighbouring areas and services as photo cards. */
+.related-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.link-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(10px,1.2vw,16px)}
+.link-card{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;aspect-ratio:4/3;padding:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;transition:border-color .3s ease,box-shadow .4s ease}
+.link-card img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.link-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0a0f0ce6 0%,#0a0f0c80 38%,#0a0f0c14 75%)}
+.link-card-all{color:var(--fg);background:radial-gradient(110% 90% at 90% 10%,#dfe9bb36,#dfe9bb00 62%),repeating-radial-gradient(circle at 90% 10%,#ffffff14 0 1px,#ffffff00 1px 24px),#141a16;border-style:dashed}
+.link-card-all::before{display:none}
+.link-copy{display:grid;gap:6px;min-width:0}
+.link-copy .eyebrow{color:var(--accent)}
+.link-copy b{font-weight:400;font-size:clamp(17px,1rem + .3vw,20px);line-height:1.2}
+.link-card .trip-go{width:36px;height:36px;font-size:14px}
+@media (hover:hover) and (pointer:fine){.link-card:hover{border-color:var(--accent);box-shadow:0 20px 44px -26px var(--accent)}.link-card:hover .trip-go{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#111511}}
+@media(max-width:699px){.link-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);scroll-padding-inline:var(--edge);scrollbar-width:none}.link-cards::-webkit-scrollbar{display:none}.link-card{scroll-snap-align:start}}
+.action-panel{align-items:center}
+.panel-office{margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid var(--line);max-width:42ch}
+.panel-office p{margin:8px 0 14px;color:var(--fg);line-height:1.5}
+.panel-office .secondary{display:inline-flex}
+/* Contact page: what happens after the request, under the address. */
+.next-steps{margin-top:clamp(32px,4vw,52px)}
+.mini-steps{list-style:none;margin:14px 0 0;padding:0}
+.mini-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.mini-steps span{font-size:12px;letter-spacing:.1em;color:var(--accent);padding-top:3px}
+.mini-steps b{font-weight:500}
+.mini-steps .sector-process p,.sector-process .mini-steps p{margin:4px 0 0;color:var(--dim);font-size:14px;line-height:1.5}
