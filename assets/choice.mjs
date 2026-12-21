@@ -1,6 +1,6 @@
 // Style the picker while retaining the native select as the form's data source.
 let closeCurrent,serial=0;
-const lang=document.documentElement.lang||'ru', chooseText=JSON.parse(document.getElementById('i18n')?.textContent||'{}').choose||'—';
+const lang=document.documentElement.lang||'en', chooseText=JSON.parse(document.getElementById('i18n')?.textContent||'{}').choose||'—';
 for(const select of document.querySelectorAll('select:not([multiple])')) {
  if(select.size>1) continue;
  const id='choice-'+ ++serial;
