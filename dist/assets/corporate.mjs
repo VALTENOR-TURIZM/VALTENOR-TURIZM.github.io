@@ -1,4 +1,5 @@
 document.documentElement.classList.add('js');
+const T=JSON.parse(document.getElementById('i18n')?.textContent||'{}');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 for(const stage of document.querySelectorAll('.scene-card,.portal-hero')){
  stage.addEventListener('pointermove',e=>{
@@ -75,7 +76,8 @@ if(gallery){
    const accent=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#dfe9bb';
    const touch=matchMedia('(pointer:coarse)').matches;
    mapHost.replaceChildren();
-   const map=L.map(mapHost,{scrollWheelZoom:false,dragging:!touch,tap:false});
+   const map=L.map(mapHost,{scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:false});
+   L.control.zoom({zoomInTitle:T.zoomIn,zoomOutTitle:T.zoomOut}).addTo(map);
    map.attributionControl.setPrefix(false);
    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
    L.polyline(points,{color:'#101713',weight:6,opacity:.35,interactive:false}).addTo(map);
@@ -126,7 +128,7 @@ if(gallery){
    fit();
    if('ResizeObserver' in window)new ResizeObserver(fit).observe(mapHost);
   }catch{
-   const p=document.createElement('p');p.className='map-fallback';p.textContent='Не удалось загрузить карту. Откройте маршрут в Google Картах.';mapHost.replaceChildren(p);
+   const p=document.createElement('p');p.className='map-fallback';p.textContent=T.mapFailed;mapHost.replaceChildren(p);
   }
  };
 }
@@ -140,7 +142,7 @@ if(brief){
  const options=JSON.parse(document.querySelector('#service-options').textContent);
  function chooseService(wanted){
   const rows=Object.hasOwn(options,pick.value)?options[pick.value]:[];
-  service.replaceChildren(new Option('Пока не выбрана',''),...rows.map(y=>new Option(y.name,y.id)));
+  service.replaceChildren(new Option(T.notChosen,''),...rows.map(y=>new Option(y.name,y.id)));
   if(rows.some(x=>x.id===wanted))service.value=wanted;
   field.hidden=!rows.length;service.disabled=!rows.length;
  }
@@ -148,15 +150,15 @@ if(brief){
  pick.addEventListener('change',()=>chooseService(''));
  const out=document.querySelector('#brief-out'), result=document.querySelector('#brief-text'), status=document.querySelector('#brief-status');
  brief.addEventListener('submit',e=>{
-  e.preventDefault();if(!brief.elements.goal.value.trim()){brief.elements.goal.focus();status.textContent='Опишите задачу перед подготовкой черновика.';return}
-  result.value=['Запрос VALTENOR', 'Направление: '+pick.selectedOptions[0].textContent,
-    service.value&&'Услуга: '+service.selectedOptions[0].textContent,
-    brief.elements.place.value.trim()&&'Место: '+brief.elements.place.value.trim(),
-    brief.elements.time.value.trim()&&'Срок: '+brief.elements.time.value.trim(),
-    'Задача: '+brief.elements.goal.value.trim()].filter(Boolean).join('\n');
-  out.hidden=false;status.textContent='Черновик готов. Он не был отправлен.';result.focus();
+  e.preventDefault();if(!brief.elements.goal.value.trim()){brief.elements.goal.focus();status.textContent=T.describeTask;return}
+  result.value=[T.bRequest, T.bSector+pick.selectedOptions[0].textContent,
+    service.value&&T.bService+service.selectedOptions[0].textContent,
+    brief.elements.place.value.trim()&&T.bPlace+brief.elements.place.value.trim(),
+    brief.elements.time.value.trim()&&T.bTime+brief.elements.time.value.trim(),
+    T.bTask+brief.elements.goal.value.trim()].filter(Boolean).join('\n');
+  out.hidden=false;status.textContent=T.draftReady;result.focus();
  });
- document.querySelector('#brief-copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.value);status.textContent='Черновик скопирован.'}catch{result.select();status.textContent='Выделено для ручного копирования.'}};
+ document.querySelector('#brief-copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.value);status.textContent=T.draftCopied}catch{result.select();status.textContent=T.selectedForCopy}};
 }
 const review=document.querySelector('#review-form');
 if(review){
@@ -164,9 +166,9 @@ if(review){
  review.addEventListener('submit',e=>{
   e.preventDefault();
   const message=review.elements.review.value.trim();
-  if(!message){status.textContent='Напишите несколько слов об опыте.';review.elements.review.focus();return}
-  field.value='Отзыв о VALTENOR\nНаправление: '+review.elements.sector.value+'\n\n'+message;
-  out.hidden=false;status.textContent='Черновик готов. Он не отправлен и не опубликован.';field.focus();
+  if(!message){status.textContent=T.fewWords;review.elements.review.focus();return}
+  field.value=T.reviewHead+'\n'+T.bSector+review.elements.sector.value+'\n\n'+message;
+  out.hidden=false;status.textContent=T.reviewReady;field.focus();
  });
- document.querySelector('#review-copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);status.textContent='Отзыв скопирован.'}catch{field.select();status.textContent='Текст выделен. Его можно скопировать вручную.'}};
+ document.querySelector('#review-copy').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);status.textContent=T.reviewCopied}catch{field.select();status.textContent=T.reviewSelected}};
 }
