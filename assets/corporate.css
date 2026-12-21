@@ -202,7 +202,8 @@ html.veil-intro .veil-line{animation:veil-line 1.5s var(--ease-in-out) .3s both}
    The description opens on hover or keyboard focus; touch screens show it all the time (phones leave it out). */
 .world-grid.trip-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .world-grid:is(.featured-grid,.service-grid){grid-template-columns:repeat(3,minmax(0,1fr))}
-.world-grid.trip-grid>.trip-card{grid-column:auto;display:block;position:relative;aspect-ratio:3/4;border-radius:20px;background:#151b17}
+/* width:100% — Safari sizes a grid item with aspect-ratio to its content unless told to fill the column. */
+.world-grid.trip-grid>.trip-card{grid-column:auto;display:block;position:relative;width:100%;min-width:0;aspect-ratio:3/4;border-radius:20px;background:#151b17}
 .trip-card>a{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:clamp(14px,1.4vw,20px);color:#fff;text-decoration:none;isolation:isolate}
 .trip-card .scene-media{position:absolute;inset:0;z-index:-1;aspect-ratio:auto}
 .trip-card .scene-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0f0cf2 0%,#0a0f0cb8 32%,#0a0f0c00 62%),linear-gradient(180deg,#0a0f0c8c 0%,#0a0f0c00 26%)}
@@ -552,3 +553,22 @@ html.veil-intro{overflow:hidden}
 .lang-menu a[aria-current] b{color:var(--accent);opacity:1}
 @media (hover:hover) and (pointer:fine){.lang-pick summary:hover{background:#ffffff12;border-color:#ffffff33}.lang-menu a:hover{color:var(--fg);background:#ffffff12}}
 @media (prefers-reduced-motion:reduce){.lang-pick[open] .lang-menu{animation:none}}
+
+/* Privacy notice: a sticky column with the date and contents beside numbered sections set for reading. */
+.legal{display:grid;grid-template-columns:minmax(230px,.62fr) minmax(0,1.5fr);gap:clamp(28px,6vw,104px);align-items:start}
+.legal-side{position:sticky;top:112px}
+.legal-side h2{margin:.24em 0 .35em}
+.legal-date{margin:0;font-size:14px;color:var(--dim)}
+.legal-toc ol{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.legal-toc a{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);color:#f4f2e7c7;text-decoration:none;font-size:15px;line-height:1.35;transition:color .2s ease}
+.legal-toc a span{flex:none;min-width:22px;font-size:12px;letter-spacing:.12em;color:var(--accent);padding-top:2px}
+.legal-body{max-width:74ch}
+.legal-body article{padding-bottom:clamp(22px,3vw,34px);margin-bottom:clamp(22px,3vw,34px);border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.legal-body article:last-child{border-bottom:0;margin-bottom:0}
+.legal-body h3{display:flex;gap:14px;align-items:baseline;margin:0 0 12px;font-size:var(--fs-h3);line-height:1.3}
+.legal-body h3 span{flex:none;font-size:12px;letter-spacing:.14em;color:var(--accent)}
+.legal-body p{margin:0 0 .85em;line-height:1.75;color:#f4f2e7d1}
+.legal-body p:last-child{margin-bottom:0}
+.legal-body a{color:var(--accent);text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){.legal-toc a:hover{color:var(--fg)}}
+@media (max-width:860px){.legal{grid-template-columns:minmax(0,1fr)}.legal-side{position:static}.legal-toc{display:none}}

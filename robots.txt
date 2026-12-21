@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://valtenor-turizm.github.io/sitemap.xml
+Sitemap: https://valtenor-projects.com/sitemap.xml
