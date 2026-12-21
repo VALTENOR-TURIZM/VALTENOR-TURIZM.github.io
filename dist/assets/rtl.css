@@ -1,0 +1,76 @@
+/* Right-to-left layout for Arabic pages (<html dir=rtl>), loaded only on them after the other style sheets.
+   Flex and grid rows mirror by themselves; this file flips what is placed with left/right, the hero veils,
+   lines that grow from one side, and sets the Arabic typeface. The Latin VALTENOR lockups keep their order. */
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/noto-kufi-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+:root{--font:Jost,"Noto Kufi Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+
+/* Arabic letters join; spacing them apart breaks the words. Only the Latin wordmarks keep their tracking. */
+[dir=rtl] :not(.brand,.brand *,.foot-word,.foot-word *){letter-spacing:0!important}
+[dir=rtl] .eyebrow,[dir=rtl] .film-label,[dir=rtl] .hero-bottom{font-size:12.5px;font-weight:600}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.3}
+[dir=rtl] p{line-height:1.85}
+[dir=rtl] .hero h1 .word{padding:.12em 0 .16em .08em;margin:-.12em 0 -.16em -.03em}
+
+/* Latin lockups and the scrolling ticker stay left to right. */
+[dir=rtl] .brand,[dir=rtl] .foot-word,[dir=rtl] .marquee,[dir=rtl] .route-map{direction:ltr}
+[dir=rtl] .marquee li{direction:rtl}
+
+/* Veils that darken the side where the text sits. */
+[dir=rtl] .shade{background:linear-gradient(270deg,#10140fe9 0%,#10140f8d 30%,#11191305 74%),linear-gradient(0deg,#0a100deb,transparent 46%,#0a100d10 76%,#0a100d9c)}
+[dir=rtl] .portal-veil{background:linear-gradient(270deg,#101818c9 0%,#10181870 49%,#151c1920 86%),linear-gradient(0deg,#0e1716de,transparent 66%,#0c1715a8)}
+@media(max-width:700px){[dir=rtl] .shade{background:linear-gradient(270deg,#0c150ea6 0%,#121c1525 100%),linear-gradient(0deg,#0b140ef0,transparent 80%,#09110e99)}}
+
+/* Things pinned to one side. */
+[dir=rtl] .portal-caption{right:auto;left:var(--gutter)}
+[dir=rtl] .film-no{left:auto;right:9px}
+[dir=rtl] .film-info{left:7px;right:10px}
+[dir=rtl] .terrain>span{left:auto;right:15px}
+[dir=rtl] dialog .close{right:auto;left:14px}
+[dir=rtl] .media-chip{left:auto;right:1rem}
+[dir=rtl] .place-caption{padding-right:0;padding-left:120px}
+[dir=rtl] .place-controls{right:auto;left:var(--inset)}
+[dir=rtl] .place-toggle{right:auto;left:16px}
+[dir=rtl] .photo-band figcaption{left:auto;right:calc(var(--edge) + clamp(18px,3vw,40px))}
+[dir=rtl] .xp-tabs button::before{left:auto;right:-14px}
+[dir=rtl] .lang-menu{right:auto;left:0;transform-origin:top left}
+[dir=rtl] .menu-lines i:last-child{left:0;right:5px}
+[dir=rtl] .menu-sheet.is-open .sheet-close .menu-lines i:last-child{right:0}
+@media(max-width:700px){[dir=rtl] .film-no{right:5px}}
+@media(max-width:600px){[dir=rtl] .place-caption{padding-left:0}[dir=rtl] .place-toggle{left:12px}}
+
+/* Spacing on one side. */
+[dir=rtl] .brand>span>span{margin-left:0;margin-right:6px}
+[dir=rtl] .hero-controls #count{margin-right:0;margin-left:4px}
+[dir=rtl] .progress{margin-right:0;margin-left:8px}
+html[dir=rtl] .head-end{margin-left:0;margin-right:auto}
+[dir=rtl] .foot-bottom>span:first-child{margin-right:0;margin-left:auto}
+@media (max-width:700px){[dir=rtl] .foot-bottom>span:first-child{margin-left:0}}
+[dir=rtl] .feature-scene ol,[dir=rtl] .service-checklists ul,[dir=rtl] .service-checklists ol{padding-left:0;padding-right:25px}
+[dir=rtl] .lang-pick .chev{margin-left:0;margin-right:1px}
+
+/* Text alignment that was set to left. */
+[dir=rtl] :is(.pill,.filmcard,.place-choice,.xp-tabs button){text-align:right}
+
+/* Search bar and form fields. */
+[dir=rtl] #search{padding:9px 23px 9px 11px}
+[dir=rtl] #search label:not(:first-child){border-left:0;border-right:1px solid var(--line);padding-left:0;padding-right:15px}
+[dir=rtl] #search input,[dir=rtl] #search select{padding:0 0 0 22px}
+[dir=rtl] #search .choice-control:focus-visible,[dir=rtl] #search .choice-control[aria-expanded=true]{padding-left:0;padding-right:.35rem}
+@media(max-width:700px){[dir=rtl] #search label:not(:first-child){border:0;padding-right:0}}
+[dir=rtl] select{background-position:left 9px center;padding-right:11px;padding-left:26px}
+[dir=rtl] input[type=date],[dir=rtl] input[type=date]::-webkit-date-and-time-value{text-align:right}
+@supports (-webkit-touch-callout:none){[dir=rtl] input[type=date]{padding-right:11px;padding-left:40px;background-position:left 14px center}}
+[dir=rtl] .compose-note textarea{background-position:right bottom}
+
+/* Lines, bars and progress that grow from the reading start. */
+[dir=rtl] .progress span,[dir=rtl] .season-bars i.on,[dir=rtl] .approach-points li::before,
+[dir=rtl] :is(.daylist li,.numbered li,.steps article,.trip-facts>div,.detail-grid article,.name-grid li)::before{transform-origin:right center}
+
+/* Arrows: the glyphs are swapped to ↖ and ← when the page is built; their hover turns go the other way. */
+[dir=rtl] .place-controls [data-step="-1"] svg{transform:none}
+[dir=rtl] .place-controls [data-step="1"] svg{transform:rotate(180deg)}
+[dir=rtl] .search-btn:hover{transform:rotate(12deg)}
+@media (hover:hover) and (pointer:fine){
+ [dir=rtl] :is(.head-cta,.foot-cta):hover .head-go,[dir=rtl] :is(.trip-card,.link-card):hover .trip-go,[dir=rtl] .xp-copy li a:hover span{transform:rotate(-45deg)}
+}
+[dir=rtl] .trip-card:focus-within .trip-go,[dir=rtl] .sheet-nav a:active .sheet-go{transform:rotate(-45deg)}

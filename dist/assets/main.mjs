@@ -66,13 +66,15 @@ if(hero){
  dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
 }
+// Number of travellers, kept within 1–24 (the forms skip the browser's own checks, which speak the system language).
+const people=v=>Math.min(24,Math.max(1,parseInt(v,10)||2));
 const search=$('#search');if(search){
  const date=search.elements.date, form=$('#inquiry'), status=$('#filter-description');
  const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);date.min=local;
  search.addEventListener('submit',e=>{e.preventDefault();const picked=search.elements.where.value,type=search.elements.type.value;let n=0;
  for(const c of $$('.world-card[data-world]')){const t=tours.find(t=>t.id===c.dataset.world);c.hidden=!!((picked&&t.id!==picked)||(type&&t.kind!==type));if(!c.hidden)n++}
  status.textContent=n?T.matches.replace('{n}',n)+(date.value?T.datesNote:'')+T.groupNote:T.noMatches;
- form.elements.travelers.value=search.elements.people.value;form.elements.start.value=date.value;
+ form.elements.travelers.value=people(search.elements.people.value);form.elements.start.value=date.value;form.elements.start.dispatchEvent(new Event('change'));
  if(picked){form.elements.direction.value=tours.find(t=>t.id===picked).place;form.elements.direction.dispatchEvent(new Event('change',{bubbles:true}));}
  $('#atlas').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
  });
@@ -80,7 +82,7 @@ const search=$('#search');if(search){
 const form=$('#inquiry');if(form){
  const result=$('#inquiry-result'), status=$('#contact-status'), output=$('#inquiry-text');
  form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);
- output.value=[T.tripRequest,T.rDirection+f.get('direction'),f.get('start')?T.rStart+f.get('start'):T.rDates,T.rTravelers+f.get('travelers'),f.get('notes')?T.rWishes+f.get('notes'):''].filter(Boolean).join('\n');result.hidden=false;status.textContent=T.requestReady;output.focus();});
+ output.value=[T.tripRequest,T.rDirection+f.get('direction'),f.get('start')?T.rStart+f.get('start'):T.rDates,T.rTravelers+people(f.get('travelers')),f.get('notes')?T.rWishes+f.get('notes'):''].filter(Boolean).join('\n');result.hidden=false;status.textContent=T.requestReady;output.focus();});
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent=T.requestCopied}catch{output.select();status.textContent=T.selectedManual}};
  $('#download').onclick=()=>{const link=document.createElement('a'); const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));link.href=url;link.download=T.fileName;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
 }

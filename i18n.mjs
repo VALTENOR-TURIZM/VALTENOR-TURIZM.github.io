@@ -3,9 +3,14 @@
 // also hold the shared ids, prices, colours and coordinates.
 // Published languages: the first one is served at the site root, the others under /<lang>/.
 // Russian is kept here but not published; add 'ru' to the list to bring it back at /ru/.
-export const langs=['en','tr'];
+import de from './content/ui-de.mjs';
+import fr from './content/ui-fr.mjs';
+import ar from './content/ui-ar.mjs';
+export const langs=['en','tr','de','fr','ar'];
 export const defaultLang=langs[0];
-export const langNames={ru:'Русский',en:'English',tr:'Türkçe'};
+export const langNames={ru:'Русский',en:'English',tr:'Türkçe',de:'Deutsch',fr:'Français',ar:'العربية'};
+// Languages written right to left: their pages get dir=rtl and the mirrored layout in assets/rtl.css.
+export const rtl=['ar'];
 const ruPlural=(n,one,few,many)=>n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many;
 
 export const ui={
@@ -73,6 +78,7 @@ ru:{
 },
 en:{
  locale:'en-GB',
+ cityName:'Istanbul',
  price:n=>'€'+new Intl.NumberFormat('en-GB').format(n),
  duration:n=>n+(n===1?' day':' days'),
  from:p=>'from '+p,
@@ -155,11 +161,13 @@ en:{
   notChosen:'Not chosen yet',describeTask:'Describe the task before preparing a draft.',bRequest:'VALTENOR request',bSector:'Area: ',bService:'Service: ',bPlace:'Place: ',bTime:'Timing: ',bTask:'Task: ',
   draftReady:'Your draft is ready. Copy it.',draftCopied:'Draft copied.',selectedForCopy:'Selected for manual copying.',
   fewWords:'Write a few words about your experience.',reviewHead:'Review of VALTENOR',reviewReady:'Your draft is ready. It has not been sent or published.',reviewCopied:'Review copied.',reviewSelected:'Text selected. You can copy it manually.',
+  pickDate:'Choose a date',prevMonth:'Previous month',nextMonth:'Next month',todayBtn:'Today',clearDate:'Clear',
   choose:'Choose'
  }
 },
 tr:{
  locale:'tr-TR',
+ cityName:'İstanbul',
  price:n=>new Intl.NumberFormat('tr-TR').format(n)+' €',
  duration:n=>n+' gün',
  from:p=>p+'’dan itibaren',
@@ -242,7 +250,9 @@ tr:{
   notChosen:'Henüz seçilmedi',describeTask:'Taslak hazırlamadan önce işi tanımlayın.',bRequest:'VALTENOR talebi',bSector:'Alan: ',bService:'Hizmet: ',bPlace:'Yer: ',bTime:'Süre: ',bTask:'Konu: ',
   draftReady:'Taslağınız hazır. Kopyalayabilirsiniz.',draftCopied:'Taslak kopyalandı.',selectedForCopy:'Elle kopyalamak için seçildi.',
   fewWords:'Deneyiminiz hakkında birkaç kelime yazın.',reviewHead:'VALTENOR hakkında yorum',reviewReady:'Taslağınız hazır. Gönderilmedi ve yayınlanmadı.',reviewCopied:'Yorum kopyalandı.',reviewSelected:'Metin seçildi. Elle kopyalayabilirsiniz.',
+  pickDate:'Tarih seçin',prevMonth:'Önceki ay',nextMonth:'Sonraki ay',todayBtn:'Bugün',clearDate:'Temizle',
   choose:'Seçin'
  }
 }
 };
+Object.assign(ui,{de,fr,ar});

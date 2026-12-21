@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json,re,html as H
 # Published languages: the first is served at the site root, the others under /<lang>/ (see i18n.mjs).
-LANGS=['en','tr'];DEFAULT=LANGS[0]
+LANGS=['en','tr','de','fr','ar'];DEFAULT=LANGS[0]
 SITE='https://valtenor-turizm.github.io'
 lang_of=lambda path:next((l for l in LANGS[1:] if path==f'/{l}' or path.startswith(f'/{l}/')),DEFAULT)
 prefix=lambda l:'' if l==DEFAULT else '/'+l
@@ -112,7 +112,7 @@ assert len({len(v) for v in photos.values()})==1
 assert (dist/'assets/vendor/leaflet.js').is_file()
 print(f'{len(pages)} pages ({", ".join(LANGS)}); all internal href, anchors and static assets resolve; {maps} valid route maps ({maps//len(LANGS)} per language) with {len(photos[DEFAULT])} gallery images')
 print(f'search: unique titles, descriptions, canonical + hreflang on every page, schema.org data parses, {len(sitemap)} URLs in sitemap.xml, robots.txt, {len(stubs)} old /en/ links forward')
-labels={'ru':('Что подготовить','Формат результата'),'en':('What to prepare','What you receive'),'tr':('Neler hazırlanmalı','Sonucun biçimi')}
+labels={'ru':('Что подготовить','Формат результата'),'en':('What to prepare','What you receive'),'tr':('Neler hazırlanmalı','Sonucun biçimi'),'de':('Was Sie vorbereiten sollten','Was Sie erhalten'),'fr':('Ce qu’il faut préparer','Ce que vous recevez'),'ar':('ما ينبغي تجهيزه','ما تحصل عليه')}
 for L in LANGS:
  root=dist/prefix(L).lstrip('/');pre=prefix(L)
  for sector in ['business','development','construction','logistics','medical']:
